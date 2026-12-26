@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use CERCALO, please cite it as below."
+title: "CERCALO"
+authors:
+  - family-names: "Bosetti"
+    given-names: "Federico"
+license: MIT
+repository-code: "https://github.com/Fedebose89/cercalo"
+url: "https://fedebose89.github.io/cercalo/"
+abstract: "Open source BYOK worldwide finder mockup: describe what you seek, connect your own AI engine, search sales portals around the world and compare total landed cost."

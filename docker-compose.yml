@@ -1,0 +1,9 @@
+services:
+  cercalo-mockup:
+    image: python:3.12-alpine
+    working_dir: /site
+    volumes:
+      - ./mockup:/site:ro
+    command: ["python", "-m", "http.server", "8080"]
+    ports:
+      - "8080:8080"

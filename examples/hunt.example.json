@@ -1,0 +1,10 @@
+{
+  "demo": true,
+  "status": "active",
+  "frequency_hours": 6,
+  "alert_below_total_chf": 35,
+  "public_wanted_request": true,
+  "channels": [
+    "email"
+  ]
+}

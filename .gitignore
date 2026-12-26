@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+build/
+coverage/
+__pycache__/
+*.pyc
+.DS_Store
+*.log
+*.muse-github-snapshot-sync.json
+*.muse-github-snapshot-sync.json.tmp-*

@@ -1,0 +1,36 @@
+{
+  "demo": true,
+  "note": "Invented listings for format demonstration only.",
+  "results": [
+    {
+      "country": "IT",
+      "portal": "Demo portal",
+      "title": "Il deserto dei Tartari — Mondadori, usato buono",
+      "price_chf": 18,
+      "shipping_chf": 7,
+      "duties_estimate_chf": 0,
+      "total_chf": 25,
+      "compatibility": 96
+    },
+    {
+      "country": "CH",
+      "portal": "Demo marketplace",
+      "title": "Dino Buzzati, Il deserto dei Tartari",
+      "price_chf": 24,
+      "shipping_chf": 6,
+      "duties_estimate_chf": 0,
+      "total_chf": 30,
+      "compatibility": 94
+    },
+    {
+      "country": "DE",
+      "portal": "Demo used books",
+      "title": "Italienische Ausgabe — Buzzati",
+      "price_chf": 15,
+      "shipping_chf": 9,
+      "duties_estimate_chf": 1,
+      "total_chf": 25,
+      "compatibility": 91
+    }
+  ]
+}

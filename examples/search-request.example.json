@@ -1,0 +1,22 @@
+{
+  "demo": true,
+  "query": "Cerco una copia usata de Il deserto dei Tartari di Dino Buzzati, edizione italiana Mondadori, buone condizioni, massimo CHF 35 spedizione inclusa.",
+  "object": {
+    "category": "book",
+    "title": "Il deserto dei Tartari",
+    "author": "Dino Buzzati",
+    "language": "it",
+    "publisher": "Mondadori",
+    "condition": "used-good"
+  },
+  "budget": {
+    "amount": 35,
+    "currency": "CHF",
+    "includes_shipping": true
+  },
+  "destination": {
+    "city": "Lugano",
+    "country": "CH"
+  },
+  "search_area": "worldwide"
+}

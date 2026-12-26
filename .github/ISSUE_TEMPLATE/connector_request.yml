@@ -1,0 +1,21 @@
+name: Portal connector request
+description: Propose a legal portal connector via API, feed or agreement
+title: "[Connector] "
+labels: ["connector"]
+body:
+  - type: input
+    id: platform
+    attributes:
+      label: Platform and countries
+    validations:
+      required: true
+  - type: input
+    id: official
+    attributes:
+      label: Official API/feed/agreement URL
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Rate limits, fields, image rights, attribution and limitations
