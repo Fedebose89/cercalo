@@ -26,11 +26,11 @@ CERCALO parte da chi cerca, non da chi vende:
 
 ![Passo richiesta CERCALO con esempio libro raro](docs/assets/02-search-request.png)
 
-*Passo 2: descrivi l'oggetto in linguaggio normale; nella versione reale potrai aggiungere una foto.*
+*Passo 2: descrivi l'oggetto in linguaggio normale; il mockup simula anche l'allegato di una foto.*
 
 ![AI visibilmente al lavoro e risultati confrontati](docs/assets/03-ai-at-work-results.png)
 
-*Passi 3–4: il lavoro dell'AI si vede in mezzo, poi i risultati si confrontano sul costo totale.*
+*Passo 3: il lavoro simulato dell'AI si vede in mezzo e si conclude con otto risultati demo pronti da confrontare sul costo totale.*
 
 ![CERCALO su mobile con caccia attiva](docs/assets/04-mobile-hunt.png)
 

@@ -1,104 +1,1372 @@
 <!doctype html>
-<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
 <title>CERCALO — Dicci cosa cerchi. Lo cerchiamo in tutto il mondo.</title>
-<meta name="description" content="Mockup open source BYOK: descrivi ciò che cerchi e il tuo motore AI lo cerca sui portali di vendita in tutto il mondo. Dati demo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#17233b;--muted:#65708a;--bg:#f4f1ea;--card:#fffdf8;--line:#ded6c8;--brand:#1457d9;--brand2:#00a6a6;--accent:#ffb703;--ok:#138a5b;--warn:#b85c00;--radius:20px}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:radial-gradient(circle at 85% -10%,#cfe5ff 0,transparent 34%),radial-gradient(circle at -10% 20%,#ffe8ad 0,transparent 28%),var(--bg)}
-a{color:var(--brand)}button,input,select,textarea{font:inherit}.wrap{max-width:1180px;margin:auto;padding:24px}
-header{display:flex;justify-content:space-between;gap:20px;align-items:center;padding:12px 0 24px}.logo{font-size:34px;font-weight:950;letter-spacing:.04em}.logo span{color:var(--brand)}.tag{color:var(--muted);font-weight:650}.badge{display:inline-flex;gap:8px;align-items:center;background:#17233b;color:white;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800}.badge i{width:9px;height:9px;border-radius:50%;background:#42e6a4;display:block}
-.hero{display:grid;grid-template-columns:1.35fr .65fr;gap:22px;align-items:stretch;margin-bottom:22px}.hero-main{background:linear-gradient(135deg,#10295e,#1457d9 58%,#00a6a6);color:white;border-radius:30px;padding:38px;position:relative;overflow:hidden}.hero-main:after{content:"";position:absolute;width:360px;height:360px;border:1px solid #ffffff55;border-radius:50%;right:-110px;top:-150px;box-shadow:0 0 0 45px #ffffff10,0 0 0 95px #ffffff08}.hero h1{font-size:clamp(38px,6vw,68px);line-height:.98;margin:0 0 18px;max-width:760px}.hero-main p{font-size:19px;line-height:1.55;color:#e7efff;max-width:720px}.hero-side{background:var(--card);border:1px solid var(--line);border-radius:30px;padding:26px}.hero-side h2{margin-top:0}.hero-side li{margin:12px 0;line-height:1.45}.demo{font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--warn)}
-.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:22px 0}.stepbtn{border:1px solid var(--line);background:#fffdf8;border-radius:16px;padding:14px;text-align:left;cursor:pointer;color:var(--muted);font-weight:800}.stepbtn b{display:block;color:var(--ink);font-size:15px;margin-top:3px}.stepbtn.active{border-color:var(--brand);box-shadow:0 8px 24px #1457d922;color:var(--brand)}
-.panel{display:none;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:30px;box-shadow:0 18px 50px #5b4a2212}.panel.active{display:block}.panel h2{font-size:32px;margin:0 0 8px}.lead{color:var(--muted);line-height:1.6;max-width:850px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0}.choice{border:2px solid var(--line);border-radius:20px;padding:20px;background:white;cursor:pointer}.choice.selected{border-color:var(--brand);background:#eef5ff}.choice h3{margin:0 0 8px}.choice p{color:var(--muted);line-height:1.45}.pill{display:inline-block;padding:5px 9px;border-radius:999px;background:#e8f2ff;color:#174ea6;font-size:12px;font-weight:850}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.btn{border:0;border-radius:14px;padding:14px 20px;background:var(--brand);color:white;font-weight:900;cursor:pointer}.btn.secondary{background:white;color:var(--ink);border:1px solid var(--line)}.btn.gold{background:var(--accent);color:#2b2100}.btn:disabled{opacity:.55;cursor:not-allowed}
-.form{display:grid;grid-template-columns:1.4fr .6fr;gap:22px;margin-top:24px}label{font-weight:850;display:block;margin:0 0 8px}textarea,input,select{width:100%;border:1px solid var(--line);border-radius:14px;padding:14px;background:white;color:var(--ink)}textarea{min-height:132px;resize:vertical}.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}.examples{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.example{border:1px solid var(--line);background:white;border-radius:999px;padding:10px 14px;cursor:pointer;font-weight:800}.example.selected{background:var(--ink);color:white}.photo{border:2px dashed #b8c4da;border-radius:20px;padding:24px;text-align:center;background:#f8fbff}.photo strong{font-size:42px;display:block}
-.ai-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px;margin-top:24px}.orb{min-height:390px;border-radius:26px;background:radial-gradient(circle at center,#2f80ff 0,#123b91 38%,#0b1d49 72%);color:white;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;position:relative;overflow:hidden}.ring{width:170px;height:170px;border-radius:50%;border:2px solid #ffffff88;display:grid;place-items:center;font-size:54px;font-weight:950;box-shadow:0 0 70px #55b7ff;animation:pulse 1.8s infinite}.orb p{color:#dceaff;line-height:1.55}@keyframes pulse{50%{transform:scale(1.04);box-shadow:0 0 100px #7dd3fc}}
-.log{background:#101827;color:#dbeafe;border-radius:22px;padding:22px;min-height:390px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;line-height:1.65}.log div{opacity:.28}.log div.done{opacity:1}.log .ok{color:#5eead4}.progress{height:12px;background:#e5e7eb;border-radius:999px;overflow:hidden;margin:18px 0}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--brand2));transition:width .45s}.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{background:#eef2ff;border:1px solid #dbe4ff;padding:7px 10px;border-radius:999px;font-size:13px;font-weight:750}
-.toolbar{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin:22px 0}.toolbar>div{min-width:180px}.switch{display:flex;align-items:center;gap:9px;font-weight:800;padding-bottom:13px}.switch input{width:auto}
-.results{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.result{border:1px solid var(--line);border-radius:22px;padding:20px;background:white}.result-top{display:flex;justify-content:space-between;gap:14px}.thumb{height:118px;border-radius:17px;background:linear-gradient(135deg,#dbeafe,#fef3c7);display:grid;place-items:center;font-size:52px;margin-bottom:16px}.score{font-size:28px;font-weight:950;color:var(--ok);white-space:nowrap}.meta{color:var(--muted);font-size:14px;line-height:1.5}.price{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}.price div{background:#f8fafc;border-radius:12px;padding:10px}.price small{display:block;color:var(--muted)}.price b{font-size:15px}.total{color:var(--brand);font-size:18px!important}.note{background:#fff7e6;border:1px solid #ffe1a8;border-radius:14px;padding:12px;line-height:1.45}
-.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}.mini{border:1px solid var(--line);background:white;border-radius:20px;padding:20px}.mini h3{margin-top:0}.mini p{color:var(--muted);line-height:1.55}.status{font-weight:900;color:var(--ok)}
-footer{padding:34px 0;color:var(--muted);line-height:1.6}.honest{background:#17233b;color:#e5edff;border-radius:24px;padding:24px;margin-top:24px}.honest strong{color:white}
-dialog{border:0;border-radius:24px;max-width:720px;width:calc(100% - 32px);padding:28px;box-shadow:0 30px 90px #0005}dialog::backdrop{background:#0f172a99}.msg{background:#f1f5f9;border-radius:16px;padding:16px;line-height:1.55;white-space:pre-wrap}
-body.shot .hero,body.shot header{display:none}body.shot .wrap{padding-top:18px}
-@media(max-width:850px){.wrap{padding:16px}header{align-items:flex-start;flex-direction:column}.hero,.form,.ai-layout{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.grid,.cards3{grid-template-columns:1fr 1fr}.results{grid-template-columns:1fr}.panel{padding:22px}.price{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.grid,.cards3,.fields{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.hero-main{padding:28px}}
-</style></head><body><div class="wrap">
-<header><div><div class="logo">CERCA<span>LO</span></div><div class="tag">Dicci cosa cerchi. Lo cerchiamo in tutto il mondo.</div></div><div class="badge"><i></i> Open source · BYOK · Mockup demo</div></header>
-<section class="hero"><div class="hero-main"><div class="demo" style="color:#ffe08a">Dati demo chiaramente etichettati</div><h1>Non cercare ovunque.<br>Descrivilo una volta.</h1><p>Un libro raro, un attrezzo usato, un ricambio introvabile: il tuo motore AI interpreta la richiesta, la traduce, cerca sui portali di vendita nel mondo e confronta il costo totale reale.</p></div>
-<aside class="hero-side"><h2>Come funziona</h2><ol><li>Colleghi il tuo motore AI.</li><li>Descrivi o fotografi l'oggetto.</li><li>L'AI cerca e confronta nel mondo.</li><li>Contatti il venditore sul portale originale.</li><li>Se non c'è, la caccia resta attiva.</li></ol><p class="meta">Nessuna chiave viene richiesta in questo mockup.</p></aside></section>
-<nav class="steps" aria-label="Passi">
-<button class="stepbtn active" data-go="1">Passo 1<b>Motore AI</b></button><button class="stepbtn" data-go="2">Passo 2<b>Cosa cerchi</b></button><button class="stepbtn" data-go="3">Passo 3<b>AI al lavoro</b></button><button class="stepbtn" data-go="4">Passo 4<b>Risultati</b></button><button class="stepbtn" data-go="5">Passo 5<b>Caccia attiva</b></button></nav>
+:root{
+  --bg:#eef3f1; --surface:#ffffff; --surface2:#f4f8f6; --ink:#122b30; --muted:#5b7378;
+  --line:#d8e4e0; --teal:#0f3d44; --teal2:#14606b; --amber:#e99b2f; --amber-soft:#fdf0da;
+  --coral:#e4572e; --green:#1d8a5f; --green-soft:#e2f4ea; --red:#c0392b; --red-soft:#fdecea;
+  --blue-soft:#e6f0f7; --shadow:0 18px 45px rgba(15,61,68,.13); --shadow-sm:0 6px 20px rgba(15,61,68,.09);
+  --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0b1b1f; --surface:#12262c; --surface2:#17313a; --ink:#ecf5f3; --muted:#a7bfc2;
+    --line:#27464f; --teal:#0a2c33; --teal2:#2a8a99; --amber:#f2b04e; --amber-soft:#3a2c14;
+    --green-soft:#14362a; --red-soft:#3d1d1a; --blue-soft:#17344a;
+    --shadow:0 18px 45px rgba(0,0,0,.45); --shadow-sm:0 6px 20px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important;transition:none!important} }
+body{margin:0;font-family:"Manrope",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button,[role="button"],select,summary{min-height:40px}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.mono{font-family:"IBM Plex Mono",monospace}
+.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px}
+.ic.sm{width:16px;height:16px}
 
-<section class="panel active" id="step1"><div class="demo">Passo 1 · BYOK</div><h2>Collega il tuo motore AI</h2><p class="lead">CERCALO è gratuito e open source: chi lo ospita non paga i token degli utenti. Ogni persona collega il proprio motore. La chiave resta nel suo browser o nella sua installazione self-host, mai su un server del progetto.</p>
-<div class="grid" id="engines">
-<article class="choice selected" data-engine="Demo senza chiave"><span class="pill">Consigliato per provare</span><h3>Demo senza chiave</h3><p>Simulazione completa con dati inventati. Nessuna chiamata AI reale.</p></article>
-<article class="choice" data-engine="OpenRouter"><span class="pill">BYOK</span><h3>OpenRouter</h3><p>Un account, molti modelli. Usi i tuoi crediti o modelli gratuiti disponibili.</p></article>
-<article class="choice" data-engine="Endpoint OpenAI-compatible"><span class="pill">BYOK</span><h3>Endpoint compatibile</h3><p>Il tuo provider tramite base URL, modello e chiave personale.</p></article>
-<article class="choice" data-engine="Ollama / LM Studio"><span class="pill">Locale</span><h3>Ollama / LM Studio</h3><p>Modello sul tuo computer: costo token zero e massima privacy.</p></article></div>
-<p class="note"><strong>Nel mockup:</strong> nessuna chiave vera viene chiesta, salvata o inviata.</p><div class="actions"><button class="btn" data-go="2">Continua: cosa stai cercando?</button></div></section>
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--teal) 94%,transparent);backdrop-filter:blur(8px);color:#fff}
+.topbar .wrap{display:flex;align-items:center;gap:14px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.14em;font-size:1.15rem;color:#fff;text-decoration:none}
+.logo .mark{width:36px;height:36px;border-radius:11px;background:var(--amber);display:grid;place-items:center;color:var(--teal)}
+.logo .mark .ic{width:22px;height:22px;stroke-width:2.2}
+.topnav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.topnav a{color:#d7e8e6;text-decoration:none;font-weight:600;font-size:.92rem;padding:9px 12px;border-radius:10px;min-height:40px;display:inline-flex;align-items:center}
+.topnav a:hover{background:rgba(255,255,255,.12);color:#fff}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  padding:5px 10px;border-radius:999px;background:var(--amber);color:#3a2703}
+.badge.ghost{background:transparent;border:1.5px solid rgba(255,255,255,.45);color:#fff}
+.badge.soft{background:var(--amber-soft);color:var(--ink);border:1px solid var(--amber)}
+.badge.green{background:var(--green-soft);color:var(--green);border:1px solid var(--green)}
+.badge.red{background:var(--red-soft);color:var(--red);border:1px solid var(--red)}
 
-<section class="panel" id="step2"><div class="demo">Passo 2 · Richiesta</div><h2>Cosa stai cercando?</h2><p class="lead">Scrivilo come lo diresti a una persona. L'AI ricava oggetto, edizione o modello, varianti accettabili, condizioni e vincoli.</p>
-<div class="examples"><button class="example selected" data-example="book">Libro raro</button><button class="example" data-example="tool">Attrezzo usato</button><button class="example" data-example="part">Pezzo di ricambio</button></div>
-<div class="form"><div><label for="query">La tua richiesta</label><textarea id="query">Cerco una copia usata de “Il deserto dei Tartari” di Dino Buzzati, edizione italiana Mondadori, buone condizioni, massimo CHF 35 spedizione inclusa.</textarea>
-<div class="fields" style="margin-top:16px"><div><label>Budget totale</label><input id="budget" value="CHF 35"></div><div><label>Consegna a</label><input id="destination" value="Lugano, Svizzera"></div><div><label>Condizioni</label><select id="condition"><option>Usato, buone condizioni</option><option>Nuovo</option><option>Qualsiasi, purché funzionante</option></select></div><div><label>Area di ricerca</label><select><option>Tutto il mondo</option><option>Solo Europa</option><option>Solo vicinanze</option></select></div></div></div>
-<div><label>Foto dell'oggetto</label><div class="photo" id="photo"><strong>◎</strong><b>Aggiungi una foto</b><p class="meta">Nel mockup è simulata: nessun file viene caricato.</p><button class="btn secondary" id="photoBtn">Simula foto</button></div></div></div>
-<div class="actions"><button class="btn secondary" data-go="1">Indietro</button><button class="btn" id="startSearch">Avvia la ricerca mondiale demo</button></div></section>
+/* ---------- hero ---------- */
+.hero{background:radial-gradient(900px 480px at 85% -10%,rgba(233,155,47,.35),transparent 60%),
+  radial-gradient(700px 420px at -10% 110%,rgba(20,96,107,.55),transparent 60%),var(--teal);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;padding:52px 20px 46px;align-items:center}
+.hero h1{font-size:clamp(2rem,4.6vw,3.3rem);line-height:1.08;margin:14px 0 14px;font-weight:800;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero p.lead{font-size:1.08rem;color:#cfe4e1;max-width:34em;margin:0 0 24px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:9px;border:none;border-radius:13px;padding:13px 20px;font-weight:800;
+  font-size:.98rem;text-decoration:none;transition:transform .15s,box-shadow .15s;min-height:48px}
+.btn.primary{background:var(--amber);color:#33230a;box-shadow:0 10px 24px rgba(233,155,47,.35)}
+.btn.primary:hover{transform:translateY(-2px)}
+.btn.teal{background:var(--teal2);color:#fff}
+.btn.teal:hover{transform:translateY(-2px)}
+.btn.outline{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn.outline:hover{border-color:var(--teal2)}
+.btn.ghost-light{background:rgba(255,255,255,.1);color:#fff;border:1.5px solid rgba(255,255,255,.35)}
+.btn.small{padding:9px 14px;font-size:.9rem;min-height:42px;border-radius:11px}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.hero-points{display:flex;gap:18px;flex-wrap:wrap;margin-top:26px;color:#cfe4e1;font-size:.9rem;font-weight:600}
+.hero-points span{display:inline-flex;gap:7px;align-items:center}
+.hero-points .ic{color:var(--amber)}
+.globe-box{position:relative;min-height:320px;display:grid;place-items:center}
+.globe-box svg.globe{width:min(340px,80vw);height:auto}
+.orbit-chip{position:absolute;display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.96);color:var(--teal);
+  font-weight:800;font-size:.78rem;padding:7px 12px;border-radius:999px;box-shadow:var(--shadow-sm);white-space:nowrap}
+.orbit-chip .dot{width:8px;height:8px;border-radius:50%;background:var(--green)}
+.orbit-chip small{font-weight:600;color:#5b7378}
+.oc1{top:6%;left:2%}.oc2{top:16%;right:0}.oc3{bottom:20%;left:-2%}.oc4{bottom:4%;right:6%}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.orbit-chip{animation:floaty 5s ease-in-out infinite}
+.oc2{animation-delay:1.2s}.oc3{animation-delay:2.1s}.oc4{animation-delay:.6s}
+.demo-strip{background:var(--amber-soft);border-bottom:1px solid var(--amber)}
+.demo-strip .wrap{display:flex;gap:10px;align-items:center;padding-top:11px;padding-bottom:11px;font-size:.92rem;font-weight:600;flex-wrap:wrap}
+.demo-strip .ic{color:var(--coral)}
 
-<section class="panel" id="step3"><div class="demo">Passo 3 · Simulazione</div><h2>L'AI è al lavoro, in mezzo</h2><p class="lead">Qui si vede il lavoro che normalmente resta nascosto: interpretazione, traduzioni, portali interrogati, deduplica e costo totale.</p>
-<div class="ai-layout"><div class="orb"><div class="ring">AI</div><h3 id="aiTitle">Pronta a cercare</h3><p id="aiText">Motore selezionato: <b id="engineName">Demo senza chiave</b><br>La ricerca è simulata con dati demo.</p><div class="chips" style="justify-content:center"><span class="chip">8 Paesi demo</span><span class="chip">6 lingue</span><span class="chip">12 portali demo</span></div></div>
-<div><div class="progress"><div class="bar" id="bar"></div></div><div class="log" id="log"></div></div></div>
-<div class="actions"><button class="btn secondary" data-go="2">Modifica richiesta</button><button class="btn" id="runAi">Esegui simulazione AI</button><button class="btn gold" id="toResults" data-go="4" disabled>Vedi risultati demo</button></div></section>
+/* ---------- app shell ---------- */
+.app{margin:34px auto 10px;background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);overflow:hidden}
+.stepper{display:grid;grid-template-columns:repeat(5,1fr);background:var(--surface2);border-bottom:1px solid var(--line)}
+.step-btn{display:flex;flex-direction:column;align-items:center;gap:5px;padding:15px 6px 13px;background:none;border:none;
+  border-bottom:3px solid transparent;color:var(--muted);font-weight:700;font-size:.83rem;text-align:center;min-height:74px}
+.step-btn .num{width:32px;height:32px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;
+  font-size:.85rem;background:var(--surface);color:var(--muted);font-weight:800}
+.step-btn.active{color:var(--ink);border-bottom-color:var(--amber);background:var(--surface)}
+.step-btn.active .num{background:var(--teal2);border-color:var(--teal2);color:#fff}
+.step-btn.done .num{background:var(--green);border-color:var(--green);color:#fff}
+.panel{padding:30px clamp(18px,4vw,42px) 36px;display:none}
+.panel.active{display:block}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.panel h2{font-size:clamp(1.45rem,3vw,1.9rem);margin:0 0 8px;font-weight:800;letter-spacing:-.01em}
+.panel .sub{color:var(--muted);max-width:46em;margin:0 0 24px}
+.kicker{font-size:.75rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--teal2);margin:0 0 6px}
+.panel-foot{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
+.note{display:flex;gap:10px;background:var(--blue-soft);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:.92rem}
+.note .ic{color:var(--teal2);margin-top:2px}
+.note.warn{background:var(--amber-soft)}
+.note.warn .ic{color:var(--coral)}
 
-<section class="panel" id="step4"><div class="demo">Passo 4 · Annunci inventati</div><h2>Risultati da tutto il mondo</h2><p class="lead" id="resultLead">Risultati demo ordinati per compatibilità e costo totale stimato. Prezzo, spedizione e dazi sono inventati per mostrare il confronto.</p>
-<div class="toolbar"><div><label>Ordina per</label><select id="sort"><option value="score">Compatibilità</option><option value="total">Costo totale</option><option value="delivery">Consegna più rapida</option></select></div><div><label>Paese</label><select id="country"><option value="">Tutti i Paesi demo</option></select></div><label class="switch"><input type="checkbox" id="landed" checked> Includi spedizione e dazi</label></div>
-<div class="results" id="results"></div><div class="actions"><button class="btn secondary" data-go="3">Rivedi AI al lavoro</button><button class="btn" data-go="5">Attiva la caccia e gli avvisi</button></div></section>
+/* engine */
+.engine-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.engine-card{text-align:left;background:var(--surface2);border:2px solid var(--line);border-radius:var(--radius);
+  padding:18px;display:flex;gap:14px;align-items:flex-start;width:100%}
+.engine-card:hover{border-color:var(--teal2)}
+.engine-card.sel{border-color:var(--amber);background:var(--amber-soft);box-shadow:var(--shadow-sm)}
+.engine-card .eic{width:46px;height:46px;border-radius:13px;background:var(--teal);color:#fff;display:grid;place-items:center;flex:none}
+.engine-card.sel .eic{background:var(--amber);color:#33230a}
+.engine-card h3{margin:0 0 3px;font-size:1.02rem}
+.engine-card p{margin:0;color:var(--muted);font-size:.9rem}
+.engine-detail{margin-top:18px;border:1px dashed var(--teal2);border-radius:var(--radius);padding:18px;background:var(--surface)}
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:700;font-size:.9rem;margin-bottom:6px}
+.field .hint{font-weight:500;color:var(--muted);font-size:.83rem}
+.field input[type=text],.field input[type=password],.field input[type=number],.field select,.field textarea{
+  width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--surface);min-height:48px}
+.field textarea{resize:vertical;min-height:96px}
+.field input:focus,.field select:focus,.field textarea:focus{outline:3px solid color-mix(in srgb,var(--amber) 55%,transparent);border-color:var(--amber)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 
-<section class="panel" id="step5"><div class="demo">Passo 5 · Nel tempo</div><h2>La caccia resta attiva</h2><p class="lead">Se oggi l'oggetto non c'è, CERCALO continua a controllare. E con la richiesta pubblica “Cerco…” può rispondere anche chi lo possiede ma non lo ha ancora messo in vendita.</p>
-<div class="cards3"><article class="mini"><h3>Caccia attiva</h3><p id="huntText">Controllo demo ogni 6 ore, avviso sotto il budget totale.</p><p class="status" id="huntStatus">● Attiva</p><button class="btn secondary" id="toggleHunt">Metti in pausa</button> <button class="btn" id="simulateAlert">Simula nuovo avviso</button><p class="note" id="alertBox" hidden></p></article>
-<article class="mini"><h3>Richiesta pubblica “Cerco…”</h3><p>Anteprima demo della richiesta che altre persone, negozi dell'usato e collezionisti potrebbero vedere.</p><p class="msg" id="publicRequest"></p><button class="btn secondary" id="publishDemo">Pubblica anteprima demo</button><p class="meta" id="publishState">Non pubblicata.</p></article>
-<article class="mini"><h3>Proposte dirette demo</h3><p><b>Libreria usata demo — Torino</b><br>“Ne abbiamo una copia non ancora catalogata.”</p><p><b>Collezionista demo — Vienna</b><br>“Posso inviare foto e condizioni.”</p><p class="meta">Contatto protetto e regole anti-truffa nella versione reale.</p></article></div>
-<h3 style="margin-top:30px">Tre documenti scaricabili</h3><div class="actions"><button class="btn secondary download" data-doc="compare">Confronto risultati</button><button class="btn secondary download" data-doc="seller">Domande e messaggio al venditore</button><button class="btn secondary download" data-doc="safe">Piano di acquisto sicuro</button></div>
-<div class="honest"><strong>Stato onesto:</strong> questo è un mockup cliccabile con dati demo. Non cerca ancora portali reali. I connettori reali dovranno usare API, feed o accordi con le piattaforme, senza scraping aggressivo. Contatto e acquisto avverranno sul portale originale, con le sue protezioni.</div></section>
+/* search */
+.example-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.example-chip{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:var(--surface2);
+  border-radius:999px;padding:10px 16px;font-weight:700;font-size:.9rem;min-height:44px}
+.example-chip:hover{border-color:var(--teal2)}
+.example-chip.sel{background:var(--teal);color:#fff;border-color:var(--teal)}
+.search-big{position:relative}
+.search-big textarea{font-size:1.05rem;padding:16px 16px 16px 52px;border-radius:16px}
+.search-big .s-ic{position:absolute;left:16px;top:18px;color:var(--teal2)}
+.photo-drop{border:2px dashed var(--line);border-radius:16px;padding:18px;display:flex;gap:14px;align-items:center;background:var(--surface2);flex-wrap:wrap}
+.photo-thumb{width:64px;height:64px;border-radius:14px;background:linear-gradient(135deg,var(--teal2),var(--amber));
+  display:grid;place-items:center;color:#fff;flex:none}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--surface2);
+  border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.toggle-row b{display:block}
+.toggle-row span{color:var(--muted);font-size:.88rem}
+.switch{position:relative;width:58px;height:40px;flex:none;background:none;border:none;padding:3px 0;cursor:pointer}
+.switch .track{position:absolute;left:0;right:0;top:3px;height:34px;background:var(--line);border-radius:999px;transition:background .2s;pointer-events:none}
+.switch .track::after{content:"";position:absolute;width:26px;height:26px;border-radius:50%;background:#fff;top:4px;left:4px;
+  transition:transform .2s;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.switch[aria-checked="true"] .track{background:var(--green)}
+.switch[aria-checked="true"] .track::after{transform:translateX(24px)}
 
-<footer><b>CERCALO</b> · Progetto open source gratuito, architettura BYOK. Codice, prompt, documentazione e roadmap sono nella repository. Licenza MIT.</footer></div>
-<dialog id="detail"><button class="btn secondary" id="closeDetail" style="float:right">Chiudi</button><div id="detailBody"></div></dialog>
+/* AI working */
+.ai-stage{background:var(--teal);border-radius:20px;color:#fff;padding:24px;position:relative;overflow:hidden}
+.ai-stage::before{content:"";position:absolute;inset:0;
+  background:radial-gradient(520px 260px at 80% -20%,rgba(233,155,47,.4),transparent 60%),
+             radial-gradient(420px 240px at 0% 115%,rgba(42,138,153,.6),transparent 60%)}
+.ai-stage>*{position:relative}
+.ai-head{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.ai-core{width:64px;height:64px;border-radius:20px;background:var(--amber);color:#33230a;display:grid;place-items:center;flex:none;position:relative}
+.ai-core .ic{width:34px;height:34px}
+.ai-core::after{content:"";position:absolute;inset:-7px;border:2px solid rgba(233,155,47,.55);border-radius:26px;animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.92);opacity:1}100%{transform:scale(1.18);opacity:0}}
+.ai-head h3{margin:0;font-size:1.25rem}
+.ai-head p{margin:2px 0 0;color:#cfe4e1;font-size:.92rem}
+.progress{height:12px;background:rgba(255,255,255,.16);border-radius:999px;overflow:hidden;margin:6px 0 20px}
+.progress .bar{height:100%;width:0;background:linear-gradient(90deg,var(--amber),#ffc46b);border-radius:999px;transition:width .6s ease}
+.ai-cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.ai-steps{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.ai-steps li{display:flex;gap:11px;align-items:flex-start;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);
+  border-radius:13px;padding:11px 13px;font-size:.92rem;color:#b9d2cf;transition:all .3s}
+.ai-steps li .st{width:24px;height:24px;border-radius:50%;border:2px solid rgba(255,255,255,.35);display:grid;place-items:center;flex:none;font-size:.72rem;font-weight:800}
+.ai-steps li b{color:#e8f3f1;display:block;font-size:.94rem}
+.ai-steps li.running{border-color:var(--amber);color:#fff;background:rgba(233,155,47,.14)}
+.ai-steps li.running .st{border-color:var(--amber);color:var(--amber);animation:spinPulse 1s linear infinite}
+@keyframes spinPulse{50%{transform:scale(1.18)}}
+.ai-steps li.done{color:#d9ece8}
+.ai-steps li.done .st{background:var(--green);border-color:var(--green);color:#fff}
+.ai-log{background:rgba(4,24,28,.72);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:14px 16px;
+  font-family:"IBM Plex Mono",monospace;font-size:.8rem;line-height:1.75;height:100%;min-height:280px;max-height:420px;overflow:auto}
+.ai-log .t{color:var(--amber)}
+.ai-log .ok{color:#7fe0b2}
+.ai-log div{white-space:pre-wrap;word-break:break-word}
+.portal-cloud{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.portal-chip{display:inline-flex;gap:7px;align-items:center;border:1.5px solid rgba(255,255,255,.3);color:#cfe4e1;
+  padding:7px 12px;border-radius:999px;font-size:.8rem;font-weight:700;transition:all .3s}
+.portal-chip .pdot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.35)}
+.portal-chip.querying{border-color:var(--amber);color:#fff}
+.portal-chip.querying .pdot{background:var(--amber);animation:spinPulse .7s linear infinite}
+.portal-chip.hit{border-color:var(--green);color:#fff;background:rgba(29,138,95,.25)}
+.portal-chip.hit .pdot{background:#7fe0b2}
+.portal-chip.empty{opacity:.55}
+.ai-translations{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.ai-translations span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:6px 11px;font-size:.82rem}
+.ai-translations b{color:var(--amber)}
+
+/* results */
+.results-head{display:flex;gap:14px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;margin-bottom:6px}
+.filters{display:grid;grid-template-columns:repeat(4,1fr) auto;gap:12px;align-items:end;background:var(--surface2);
+  border:1px solid var(--line);border-radius:16px;padding:16px;margin:18px 0 8px}
+.filters .field{margin:0}
+.filters .toggle-mini{display:flex;align-items:center;gap:10px;font-weight:700;font-size:.88rem;padding-bottom:8px}
+.result-count{color:var(--muted);font-weight:600;font-size:.92rem;margin:12px 2px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.card{border:1.5px solid var(--line);border-radius:18px;overflow:hidden;background:var(--surface);display:flex;flex-direction:column;transition:box-shadow .2s,border-color .2s}
+.card:hover{box-shadow:var(--shadow-sm);border-color:var(--teal2)}
+.card.best{border-color:var(--amber);box-shadow:0 0 0 3px var(--amber-soft)}
+.card-visual{height:128px;position:relative;display:flex;align-items:flex-end;padding:14px;color:#fff;overflow:hidden}
+.card-visual svg.art{position:absolute;right:8px;top:50%;transform:translateY(-50%);height:112px;width:auto;opacity:.95}
+.card-visual .vlabel{position:relative;font-weight:800;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;
+  background:rgba(4,24,28,.45);padding:5px 10px;border-radius:999px}
+.score-ring{position:absolute;top:12px;left:12px;background:#fff;color:var(--teal);border-radius:13px;padding:7px 11px;
+  font-weight:800;font-size:.85rem;box-shadow:var(--shadow-sm);line-height:1.15;text-align:center}
+.score-ring small{display:block;font-size:.62rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.card-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:9px;flex:1}
+.card-body h3{margin:0;font-size:1.02rem;line-height:1.35}
+.card-body .orig{color:var(--muted);font-size:.86rem;margin:0}
+.meta-row{display:flex;flex-wrap:wrap;gap:7px}
+.meta{font-size:.78rem;font-weight:700;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+.meta.portal{background:var(--blue-soft)}
+.cost-box{background:var(--surface2);border:1px solid var(--line);border-radius:13px;padding:11px 13px;font-size:.88rem}
+.cost-line{display:flex;justify-content:space-between;gap:10px;padding:2px 0;color:var(--muted)}
+.cost-line b{color:var(--ink);font-family:"IBM Plex Mono",monospace;font-weight:600}
+.cost-line.total{border-top:1px dashed var(--line);margin-top:6px;padding-top:8px;color:var(--ink);font-weight:800}
+.cost-line.total b{font-size:1.08rem}
+.why{font-size:.9rem;margin:0}
+.why b{color:var(--teal2)}
+.risk{display:flex;gap:8px;font-size:.86rem;border-radius:11px;padding:9px 12px}
+.risk.ok{background:var(--green-soft)}
+.risk.warn{background:var(--amber-soft)}
+.risk.bad{background:var(--red-soft)}
+.risk .ic{margin-top:2px}
+.card-foot{display:flex;gap:10px;margin-top:auto;padding-top:6px;flex-wrap:wrap}
+.card-foot .btn{flex:1;justify-content:center}
+.dup-note{font-size:.8rem;color:var(--muted);display:flex;gap:6px;align-items:center}
+.empty-state{text-align:center;padding:44px 20px;color:var(--muted);border:2px dashed var(--line);border-radius:18px;grid-column:1/-1}
+
+/* hunt */
+.hunt-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.box{border:1.5px solid var(--line);border-radius:18px;padding:20px;background:var(--surface)}
+.box h3{margin:0 0 6px;font-size:1.08rem;display:flex;gap:9px;align-items:center}
+.box h3 .ic{color:var(--teal2)}
+.box p{color:var(--muted);font-size:.92rem}
+.saved-search{background:var(--teal);color:#fff;border-radius:16px;padding:18px;margin-bottom:16px}
+.saved-search .q{font-size:1.05rem;font-weight:700;margin:6px 0}
+.saved-search .meta{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.25);color:#fff}
+.notif{border:1.5px solid var(--amber);background:var(--amber-soft);border-radius:14px;padding:14px 16px;margin-top:14px;display:none}
+.notif.show{display:block}
+.offer{display:flex;gap:13px;border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px;background:var(--surface2)}
+.offer .avatar{width:44px;height:44px;border-radius:50%;background:var(--teal2);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+.offer p{margin:3px 0;color:var(--ink);font-size:.92rem}
+.offer .who{font-weight:800}
+.offer .where{color:var(--muted);font-size:.83rem;font-weight:600}
+.public-preview{border:2px dashed var(--amber);border-radius:16px;padding:16px;background:var(--amber-soft);margin-top:14px}
+.docs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:8px}
+.doc-card{border:1.5px solid var(--line);border-radius:16px;padding:18px;background:var(--surface2);display:flex;flex-direction:column;gap:8px}
+.doc-card h4{margin:0;font-size:.98rem}
+.doc-card p{margin:0;color:var(--muted);font-size:.88rem;flex:1}
+
+/* open source */
+.section{padding:56px 0 8px}
+.section h2{font-size:clamp(1.6rem,3.4vw,2.2rem);margin:0 0 10px;font-weight:800}
+.section .sub{color:var(--muted);max-width:48em;margin:0 0 28px}
+.arch{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;margin:8px 0 30px}
+.arch-node{flex:1;min-width:150px;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:16px;text-align:center}
+.arch-node .ic{width:28px;height:28px;color:var(--teal2)}
+.arch-node b{display:block;margin:7px 0 3px}
+.arch-node span{color:var(--muted);font-size:.84rem}
+.arch-node.ai-node{background:var(--teal);color:#fff;border-color:var(--teal)}
+.arch-node.ai-node .ic{color:var(--amber)}
+.arch-node.ai-node span{color:#cfe4e1}
+.arch-arrow{display:grid;place-items:center;padding:0 7px;color:var(--amber);font-weight:800;font-size:1.25rem}
+.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.principle{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px}
+.principle .ic{width:26px;height:26px;color:var(--teal2)}
+.principle h3{margin:10px 0 6px;font-size:1.02rem}
+.principle p{margin:0;color:var(--muted);font-size:.92rem}
+.roadmap{margin:30px 0 10px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px}
+.roadmap h3{margin:0 0 18px}
+.road{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.road-step{border-top:4px solid var(--line);padding-top:13px}
+.road-step.now{border-top-color:var(--amber)}
+.road-step b{display:block;margin-bottom:4px}
+.road-step span{color:var(--muted);font-size:.88rem}
+.road-step .badge{margin-bottom:8px}
+footer{margin-top:56px;background:var(--teal);color:#cfe4e1;padding:36px 0 calc(36px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+footer .wrap{display:flex;gap:22px;justify-content:space-between;flex-wrap:wrap}
+footer b{color:#fff;letter-spacing:.12em}
+footer p{max-width:44em;font-size:.9rem;margin:8px 0 0}
+
+/* modal + toast */
+.modal-back{position:fixed;inset:0;background:rgba(6,26,31,.62);z-index:80;display:none;align-items:flex-end;justify-content:center;padding:0}
+.modal-back.open{display:flex}
+.modal{background:var(--surface);width:min(760px,100%);max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:26px clamp(18px,4vw,34px) 34px;animation:slideup .3s ease}
+@media(min-width:760px){.modal-back{align-items:center;padding:22px}.modal{border-radius:22px}}
+@keyframes slideup{from{transform:translateY(26px);opacity:0}to{transform:none;opacity:1}}
+.modal h3{margin:4px 0 6px;font-size:1.3rem;line-height:1.3}
+.modal .close-x{float:right;border:1.5px solid var(--line);background:var(--surface2);border-radius:11px;width:42px;height:42px;display:grid;place-items:center}
+.modal h4{margin:20px 0 8px;font-size:.95rem;text-transform:uppercase;letter-spacing:.07em;color:var(--teal2)}
+.modal ul{margin:0;padding-left:20px}
+.modal li{margin:4px 0}
+.modal textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:13px;min-height:120px;background:var(--surface2)}
+.toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translate(-50%,80px);background:var(--teal);color:#fff;padding:14px 20px;border-radius:14px;font-weight:700;
+  box-shadow:var(--shadow);z-index:100;transition:transform .35s ease,opacity .35s ease;max-width:min(92vw,520px);text-align:center;font-size:.94rem;
+  opacity:0;pointer-events:none}
+.toast.show{transform:translate(-50%,0);opacity:1}
+
+@media(max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;padding-top:38px}
+  .globe-box{min-height:270px}
+  .engine-grid,.cards,.hunt-grid,.ai-cols{grid-template-columns:1fr}
+  .filters{grid-template-columns:1fr 1fr}
+  .principles,.docs{grid-template-columns:1fr}
+  .road{grid-template-columns:1fr 1fr}
+  .grid3{grid-template-columns:1fr}
+  .step-btn{font-size:.72rem;padding:12px 2px 10px}
+  .step-btn .num{width:28px;height:28px}
+  .arch{flex-direction:column;gap:8px}
+  .arch-arrow{transform:rotate(90deg);padding:2px 0}
+}
+@media(max-width:560px){
+  .grid2,.filters{grid-template-columns:1fr}
+  .topnav{display:none}
+  .panel{padding:24px 16px 30px}
+  .oc1{left:0}.oc3{left:0}
+  .road{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.6 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.6-4-9s1.3-6.4 4-9Z"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="10" y="10" width="4" height="4"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4L12 3Z"/><path d="M19 16.5l.8 2.2 2.2.8-2.2.8L19 22.5l-.8-2.2-2.2-.8 2.2-.8L19 16.5Z"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4.5"/><path d="m11.2 11.8 8.3-8.3M17 6l3 3M14.5 8.5l2.5 2.5"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m4 11 8-7 8 7M6 9.5V20h12V9.5M10 20v-5h4v5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 5 3.5-5 3.5Z"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="14" r="3.5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 3h13a1 1 0 0 1 1 1v16H6a2 2 0 0 1-2-2V4a1 1 0 0 1 1-1Z"/><path d="M4 18a2 2 0 0 1 2-2h13"/></symbol>
+    <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 1 5.6-3.6l-3 3 1.4 2.6 3.4-.6a4 4 0 0 1-5.3 4L7 21.4a2.1 2.1 0 0 1-3-3l9.5-9.5a4 4 0 0 1 1-2.4Z"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5 22 20H2L12 3.5Z"/><path d="M12 10v4.5M12 17.3h.01"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 2.6v5.6c0 4.6-3 7.9-7 9.8-4-1.9-7-5.2-7-9.8V5.6L12 3Z"/><path d="m9 11.5 2.2 2.2L15.5 9.5"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15L6 16ZM10 21a2.2 2.2 0 0 0 4 0"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v11M7 10l5 5 5-5M4 20h16"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M14 6l6 6-6 6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5M16 5.6a3.5 3.5 0 0 1 0 5.9M17.8 15.3c2 .6 3.3 2.1 3.8 4.7"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M6 20h12M12 6 5 7l7-1 7 1M5 7l-2.5 5a3.6 3.6 0 0 0 5 0L5 7ZM19 7l-2.5 5a3.6 3.6 0 0 0 5 0L19 7Z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3M12 15.5h.01"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2.5 6h12v11h-12zM14.5 10h4l3 3.5V17h-7"/><circle cx="7" cy="17.8" r="1.9"/><circle cx="17.5" cy="17.8" r="1.9"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12.5v-9h9L21 12l-8.5 8.5L3.5 12.5Z"/><circle cx="8" cy="8" r="1.6"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 2.5h8L19 7.5v14H6v-19Z"/><path d="M14 2.5v5h5M9 12h6M9 16h6"/></symbol>
+    <symbol id="i-lang" viewBox="0 0 24 24"><path d="M4 5h9M8.5 3v2c0 4-2.5 7.5-5.5 9.5M6 8.5c1.2 2.8 3.6 5.4 6.5 6.5M13 20l4.5-9L22 20M14.8 16.5h5.4"/></symbol>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="CERCALO, torna su">
+      <span class="mark"><svg class="ic"><use href="#i-search"/></svg></span>CERCALO
+    </a>
+    <span class="badge">Mockup demo</span>
+    <span class="badge ghost">Open source · BYOK</span>
+    <nav class="topnav" aria-label="Sezioni">
+      <a href="#app">Prova la demo</a>
+      <a href="#opensource">Come funziona</a>
+      <a href="#roadmap">Roadmap</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="badge">Gratuito e open source</span>
+      <h1>Dicci cosa cerchi.<br>Lo cerchiamo <em>in tutto il mondo.</em></h1>
+      <p class="lead">Un libro raro, un attrezzo usato, un pezzo di ricambio introvabile: descrivilo o fotografalo.
+        Il tuo motore AI lo interpreta, lo traduce, interroga i portali di vendita di ogni Paese e ti propone
+        i risultati ordinati per costo totale reale, spedizione e dazi inclusi.</p>
+      <div class="hero-cta">
+        <a class="btn primary" href="#app">Prova il mockup <svg class="ic"><use href="#i-arrow"/></svg></a>
+        <a class="btn ghost-light" href="#opensource">Architettura BYOK</a>
+      </div>
+      <div class="hero-points">
+        <span><svg class="ic"><use href="#i-globe"/></svg> Portali di tutto il mondo</span>
+        <span><svg class="ic"><use href="#i-key"/></svg> La chiave AI è tua</span>
+        <span><svg class="ic"><use href="#i-bell"/></svg> Caccia attiva con avvisi</span>
+      </div>
+    </div>
+    <div class="globe-box" aria-hidden="true">
+      <svg class="globe" viewBox="0 0 300 300" fill="none">
+        <circle cx="150" cy="150" r="118" fill="rgba(20,96,107,.55)" stroke="rgba(255,255,255,.5)" stroke-width="1.5"/>
+        <ellipse cx="150" cy="150" rx="118" ry="44" stroke="rgba(255,255,255,.35)"/>
+        <ellipse cx="150" cy="150" rx="118" ry="84" stroke="rgba(255,255,255,.22)"/>
+        <ellipse cx="150" cy="150" rx="44" ry="118" stroke="rgba(255,255,255,.35)"/>
+        <ellipse cx="150" cy="150" rx="84" ry="118" stroke="rgba(255,255,255,.22)"/>
+        <line x1="32" y1="150" x2="268" y2="150" stroke="rgba(255,255,255,.35)"/>
+        <path d="M62 96 Q150 30 238 92" stroke="#e99b2f" stroke-width="2.4" stroke-dasharray="5 6" fill="none"/>
+        <path d="M70 214 Q150 268 232 208" stroke="#7fe0b2" stroke-width="2.4" stroke-dasharray="5 6" fill="none"/>
+        <circle cx="96" cy="104" r="6" fill="#e99b2f"/><circle cx="196" cy="86" r="6" fill="#fff"/>
+        <circle cx="222" cy="168" r="6" fill="#7fe0b2"/><circle cx="118" cy="206" r="6" fill="#fff"/>
+        <circle cx="162" cy="140" r="7" fill="#e4572e" stroke="#fff" stroke-width="2"/>
+      </svg>
+      <span class="orbit-chip oc1"><span class="dot"></span> eBay.de <small>Germania · demo</small></span>
+      <span class="orbit-chip oc2"><span class="dot"></span> Mercari <small>Giappone · demo</small></span>
+      <span class="orbit-chip oc3"><span class="dot"></span> Wallapop <small>Spagna · demo</small></span>
+      <span class="orbit-chip oc4"><span class="dot"></span> Ricardo <small>Svizzera · demo</small></span>
+    </div>
+  </div>
+</section>
+
+<div class="demo-strip">
+  <div class="wrap">
+    <svg class="ic"><use href="#i-alert"/></svg>
+    <span><strong>Stato onesto:</strong> questo è un mockup cliccabile. Annunci, prezzi, portali e risultati sono
+    <strong>dati demo inventati</strong>: CERCALO non cerca ancora sui portali reali e non chiama nessuna AI vera.</span>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="app" id="app">
+    <div class="stepper" role="tablist" aria-label="Passaggi della demo">
+      <button class="step-btn active" data-go="engine" role="tab" aria-selected="true"><span class="num">1</span>Motore AI (BYOK)</button>
+      <button class="step-btn" data-go="search" role="tab" aria-selected="false"><span class="num">2</span>Cosa cerchi</button>
+      <button class="step-btn" data-go="ai" role="tab" aria-selected="false"><span class="num">3</span>L'AI al lavoro</button>
+      <button class="step-btn" data-go="results" role="tab" aria-selected="false"><span class="num">4</span>Risultati nel mondo</button>
+      <button class="step-btn" data-go="hunt" role="tab" aria-selected="false"><span class="num">5</span>Caccia attiva</button>
+    </div>
+
+    <!-- 1 ENGINE -->
+    <section class="panel active" id="panel-engine" aria-labelledby="h-engine">
+      <p class="kicker">Passo 1 di 5 · Bring Your Own Key</p>
+      <h2 id="h-engine">Collega il tuo motore AI</h2>
+      <p class="sub">CERCALO è gratuito e open source perché <strong>non paga i token di nessuno</strong>: al centro lavora
+        il motore AI che colleghi tu, con la tua chiave o il tuo modello locale. La chiave resta nelle tue mani:
+        nel browser o nella tua installazione self-hosted, mai sui server di chi ospita il progetto.</p>
+
+      <div class="engine-grid" role="radiogroup" aria-label="Scegli il motore AI">
+        <button class="engine-card" data-engine="openrouter" role="radio" aria-checked="false">
+          <span class="eic"><svg class="ic"><use href="#i-globe"/></svg></span>
+          <span><h3>OpenRouter</h3><p>Una sola chiave, decine di modelli. Paghi tu il consumo, al prezzo del fornitore.</p></span>
+        </button>
+        <button class="engine-card" data-engine="compatible" role="radio" aria-checked="false">
+          <span class="eic"><svg class="ic"><use href="#i-server"/></svg></span>
+          <span><h3>Endpoint OpenAI-compatible</h3><p>Qualsiasi fornitore con API compatibile: incolli endpoint, modello e chiave.</p></span>
+        </button>
+        <button class="engine-card" data-engine="local" role="radio" aria-checked="false">
+          <span class="eic"><svg class="ic"><use href="#i-home"/></svg></span>
+          <span><h3>Modello locale · Ollama / LM Studio</h3><p>Gira sul tuo computer. Nessun costo per token, nessun dato che esce di casa.</p></span>
+        </button>
+        <button class="engine-card sel" data-engine="demo" role="radio" aria-checked="true">
+          <span class="eic"><svg class="ic"><use href="#i-play"/></svg></span>
+          <span><h3>Demo senza chiave</h3><p>Per provare il mockup: risposte simulate con dati demo, nessuna chiamata AI reale.</p></span>
+        </button>
+      </div>
+
+      <div class="engine-detail" id="engine-detail"></div>
+
+      <div class="note warn" style="margin-top:18px">
+        <svg class="ic"><use href="#i-lock"/></svg>
+        <span><strong>Nel mockup non inserire nessuna chiave vera.</strong> I campi qui sopra sono disattivati e non
+        salvano né inviano nulla. Nella versione reale la chiave resterebbe solo nel tuo browser o nella tua copia self-hosted.</span>
+      </div>
+
+      <div class="panel-foot">
+        <span></span>
+        <button class="btn primary" data-go="search">Continua: cosa stai cercando? <svg class="ic"><use href="#i-arrow"/></svg></button>
+      </div>
+    </section>
+
+    <!-- 2 SEARCH -->
+    <section class="panel" id="panel-search" aria-labelledby="h-search">
+      <p class="kicker">Passo 2 di 5 · La richiesta</p>
+      <h2 id="h-search">Cosa stai cercando?</h2>
+      <p class="sub">Scrivilo come lo diresti a una persona, in italiano. L'AI capisce oggetto, edizione o modello,
+        varianti accettabili e vincoli, poi lo cerca in tutte le lingue. Oppure prova uno degli esempi demo.</p>
+
+      <div class="example-row" role="group" aria-label="Esempi demo">
+        <button class="example-chip sel" data-example="book"><svg class="ic sm"><use href="#i-book"/></svg> Libro raro</button>
+        <button class="example-chip" data-example="tool"><svg class="ic sm"><use href="#i-tool"/></svg> Attrezzo usato</button>
+        <button class="example-chip" data-example="part"><svg class="ic sm"><use href="#i-gear"/></svg> Pezzo di ricambio</button>
+      </div>
+
+      <div class="field search-big">
+        <label for="q">La tua richiesta</label>
+        <svg class="ic s-ic"><use href="#i-search"/></svg>
+        <textarea id="q" rows="3"></textarea>
+      </div>
+
+      <div class="photo-drop">
+        <span class="photo-thumb" id="photo-thumb"><svg class="ic" style="width:28px;height:28px"><use href="#i-camera"/></svg></span>
+        <div style="flex:1;min-width:200px">
+          <strong>Hai una foto dell'oggetto?</strong><br>
+          <span style="color:var(--muted);font-size:.9rem" id="photo-label">Nella versione reale l'AI riconoscerebbe modello ed edizione dalla foto. Qui la simuliamo.</span>
+        </div>
+        <button class="btn outline small" id="photo-btn" type="button"><svg class="ic sm"><use href="#i-camera"/></svg> Simula foto</button>
+      </div>
+
+      <div class="grid3" style="margin-top:18px">
+        <div class="field">
+          <label for="budget">Budget massimo (CHF, tutto incluso)</label>
+          <input type="number" id="budget" min="1" step="1">
+        </div>
+        <div class="field">
+          <label for="condition">Condizioni accettate</label>
+          <select id="condition">
+            <option>Nuovo o usato, purché ottimo</option>
+            <option>Solo nuovo</option>
+            <option>Usato, buone condizioni</option>
+            <option>Anche da riparare / per pezzi</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="destination">Destinazione di consegna</label>
+          <input type="text" id="destination" value="Lugano, Svizzera">
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="field">
+          <label for="shipping-pref">Preferenza di spedizione</label>
+          <select id="shipping-pref">
+            <option>Spedizione verso di me, ovunque nel mondo</option>
+            <option>Solo venditori che spediscono in Svizzera</option>
+            <option>Anche ritiro di persona se vicino</option>
+            <option>Solo consegna rapida (max 7 giorni)</option>
+          </select>
+        </div>
+        <div class="toggle-row" style="align-self:start">
+          <div><b>Cerca in tutto il mondo</b><span id="worldwide-hint">Nessun limite di Paese: contano costo totale e affidabilità.</span></div>
+          <button type="button" class="switch" id="worldwide" role="switch" aria-checked="true" aria-label="Cerca in tutto il mondo"><span class="track"></span></button>
+        </div>
+      </div>
+
+      <div class="panel-foot">
+        <button class="btn outline" data-go="engine">Indietro</button>
+        <button class="btn primary" id="start-search">Avvia la ricerca demo <svg class="ic"><use href="#i-spark"/></svg></button>
+      </div>
+    </section>
+
+    <!-- 3 AI -->
+    <section class="panel" id="panel-ai" aria-labelledby="h-ai">
+      <p class="kicker">Passo 3 di 5 · Il cuore di CERCALO</p>
+      <h2 id="h-ai">L'AI al lavoro, in mezzo</h2>
+      <p class="sub">Qui si vede il motore che hai collegato: interpreta la richiesta, genera sinonimi e traduzioni,
+        interroga i portali Paese per Paese, elimina i duplicati, traduce gli annunci, converte le valute e calcola
+        il costo totale reale fino a casa tua. <strong>Simulazione demo:</strong> nessuna chiamata AI o ai portali avviene davvero.</p>
+
+      <div class="ai-stage">
+        <div class="ai-head">
+          <span class="ai-core"><svg class="ic"><use href="#i-cpu"/></svg></span>
+          <div style="flex:1;min-width:220px">
+            <h3 id="ai-title">Motore AI demo in attesa</h3>
+            <p id="ai-subtitle">Premi «Avvia la ricerca demo» al passo 2, oppure rilanciala da qui.</p>
+          </div>
+          <span class="badge" id="ai-engine-badge">Demo senza chiave</span>
+        </div>
+        <div class="progress" role="progressbar" aria-label="Avanzamento ricerca simulata" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="ai-progress">
+          <div class="bar" id="ai-bar"></div>
+        </div>
+        <div class="ai-cols">
+          <ol class="ai-steps" id="ai-steps"></ol>
+          <div class="ai-log" id="ai-log" aria-live="polite" aria-label="Registro simulato del lavoro dell'AI"></div>
+        </div>
+        <div class="ai-translations" id="ai-translations" aria-label="Traduzioni generate per la ricerca"></div>
+        <div class="portal-cloud" id="portal-cloud" aria-label="Portali interrogati nella simulazione"></div>
+      </div>
+
+      <div class="panel-foot">
+        <button class="btn outline" id="rerun-ai">Rilancia la simulazione</button>
+        <button class="btn primary" id="to-results" data-go="results" disabled>Vedi i risultati demo <svg class="ic"><use href="#i-arrow"/></svg></button>
+      </div>
+    </section>
+
+    <!-- 4 RESULTS -->
+    <section class="panel" id="panel-results" aria-labelledby="h-results">
+      <div class="results-head">
+        <div>
+          <p class="kicker">Passo 4 di 5 · Risultati demo</p>
+          <h2 id="h-results">Trovati in tutto il mondo</h2>
+          <p class="sub" style="margin-bottom:0" id="results-sub"></p>
+        </div>
+        <span class="badge soft">Annunci e prezzi demo</span>
+      </div>
+
+      <div class="filters" aria-label="Filtri e ordinamento">
+        <div class="field">
+          <label for="sort">Ordina per</label>
+          <select id="sort">
+            <option value="score">Compatibilità AI</option>
+            <option value="total">Costo totale più basso</option>
+            <option value="delivery">Consegna più rapida</option>
+            <option value="price">Prezzo oggetto più basso</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filter-country">Paese</label>
+          <select id="filter-country"><option value="">Tutti i Paesi</option></select>
+        </div>
+        <div class="field">
+          <label for="filter-condition">Condizioni</label>
+          <select id="filter-condition">
+            <option value="">Tutte</option><option>Nuovo</option><option>Come nuovo</option>
+            <option>Ottime</option><option>Buone</option><option>Da verificare</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filter-budget">Totale max (CHF)</label>
+          <input type="number" id="filter-budget" min="0" step="5" placeholder="Nessun limite">
+        </div>
+        <div class="toggle-mini">
+          <button type="button" class="switch" id="include-costs" role="switch" aria-checked="true" aria-label="Includi spedizione e dazi stimati nel totale"><span class="track"></span></button>
+          <span>Spedizione + dazi<br>nel totale</span>
+        </div>
+      </div>
+      <p class="result-count" id="result-count" aria-live="polite"></p>
+      <div class="cards" id="cards"></div>
+
+      <div class="note" style="margin-top:20px">
+        <svg class="ic"><use href="#i-shield"/></svg>
+        <span><strong>Contatto e acquisto restano sul portale originale</strong>, con le sue protezioni e i suoi pagamenti.
+        CERCALO ordina, traduce e segnala i rischi: non incassa mai denaro e non sostituisce le verifiche sul venditore.
+        Dazi e spedizioni mostrati sono <strong>stime demo</strong>, non preventivi reali.</span>
+      </div>
+
+      <div class="panel-foot">
+        <button class="btn outline" data-go="search">Modifica la richiesta</button>
+        <button class="btn primary" data-go="hunt">Non c'è quello giusto? Attiva la caccia <svg class="ic"><use href="#i-arrow"/></svg></button>
+      </div>
+    </section>
+
+    <!-- 5 HUNT -->
+    <section class="panel" id="panel-hunt" aria-labelledby="h-hunt">
+      <p class="kicker">Passo 5 di 5 · Se oggi non c'è, domani forse sì</p>
+      <h2 id="h-hunt">Caccia attiva e richiesta pubblica</h2>
+      <p class="sub">La ricerca non muore qui: resta attiva e controlla i portali nel tempo. E se l'oggetto ce l'ha
+        qualcuno che non lo ha mai messo in vendita, può risponderti direttamente alla richiesta «Cerco…».</p>
+
+      <div class="saved-search">
+        <span class="badge">Ricerca salvata · demo</span>
+        <p class="q" id="saved-q"></p>
+        <div class="meta-row" id="saved-meta"></div>
+      </div>
+
+      <div class="hunt-grid">
+        <div class="box">
+          <h3><svg class="ic"><use href="#i-bell"/></svg> Avvisi automatici</h3>
+          <p>Quando compare un annuncio compatibile, in qualsiasi Paese, ricevi un avviso con prezzo totale e punteggio AI.</p>
+          <div class="grid2">
+            <div class="field">
+              <label for="alert-freq">Frequenza controlli</label>
+              <select id="alert-freq">
+                <option>Ogni ora</option><option selected>Ogni 6 ore</option>
+                <option>Una volta al giorno</option><option>Solo riepilogo settimanale</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="alert-price">Avvisami sotto (CHF totali)</label>
+              <input type="number" id="alert-price" min="1" step="1">
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn teal small" id="pause-btn">Metti in pausa la caccia</button>
+            <button class="btn outline small" id="simulate-alert">Simula un nuovo annuncio</button>
+          </div>
+          <div class="notif" id="notif" role="status"></div>
+        </div>
+
+        <div class="box">
+          <h3><svg class="ic"><use href="#i-users"/></svg> Richiesta pubblica «Cerco…»</h3>
+          <p>Pubblica cosa cerchi: chi lo possiede in casa, in cantina o in negozio può proportelo anche se non lo aveva mai annunciato.</p>
+          <div class="toggle-row">
+            <div><b id="public-state">Richiesta non pubblicata</b><span>Anteprima demo, nessun dato lascia questa pagina.</span></div>
+            <button type="button" class="switch" id="public-toggle" role="switch" aria-checked="false" aria-label="Pubblica la richiesta Cerco"><span class="track"></span></button>
+          </div>
+          <div class="public-preview" id="public-preview" hidden></div>
+          <div id="offers"></div>
+          <div class="note warn" style="margin-top:16px">
+            <svg class="ic"><use href="#i-shield"/></svg>
+            <span><strong>Contatto sicuro:</strong> resta nella chat, non pagare fuori da sistemi protetti,
+            chiedi foto con un foglio con data e nome, diffida di prezzi troppo belli.</span>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="margin:32px 0 6px;font-size:1.15rem">Documenti scaricabili</h3>
+      <p style="color:var(--muted);margin:0 0 14px">Tre documenti generati dai dati demo di questa sessione, come farebbe la versione reale con il tuo motore AI.</p>
+      <div class="docs">
+        <div class="doc-card">
+          <h4>1 · Confronto dei risultati</h4>
+          <p>Tutti gli annunci demo ordinati, con costi totali, compatibilità e note dell'AI.</p>
+          <button class="btn outline small" data-doc="confronto"><svg class="ic sm"><use href="#i-download"/></svg> Scarica .txt</button>
+        </div>
+        <div class="doc-card">
+          <h4>2 · Domande e messaggio al venditore</h4>
+          <p>Le domande giuste per il miglior risultato e un messaggio già tradotto nella sua lingua.</p>
+          <button class="btn outline small" data-doc="messaggio"><svg class="ic sm"><use href="#i-download"/></svg> Scarica .txt</button>
+        </div>
+        <div class="doc-card">
+          <h4>3 · Piano di acquisto sicuro</h4>
+          <p>Costi, controlli anti-truffa, dazi e passi prima di pagare, in ordine.</p>
+          <button class="btn outline small" data-doc="piano"><svg class="ic sm"><use href="#i-download"/></svg> Scarica .txt</button>
+        </div>
+      </div>
+
+      <div class="panel-foot">
+        <button class="btn outline" data-go="results">Torna ai risultati</button>
+        <button class="btn primary" id="restart">Nuova ricerca demo</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- OPEN SOURCE -->
+  <section class="section" id="opensource">
+    <p class="kicker">Open source · BYOK</p>
+    <h2>Come funzionerebbe davvero</h2>
+    <p class="sub">Nessun abbonamento, nessun costo AI scaricato su chi ospita il progetto: il motore lo colleghi tu,
+      i portali si interrogano solo con strumenti leciti, e l'acquisto avviene sempre dove l'annuncio è nato.</p>
+
+    <div class="arch" aria-label="Architettura del progetto">
+      <div class="arch-node"><svg class="ic"><use href="#i-search"/></svg><b>Tu</b><span>Descrivi o fotografi cosa cerchi, in italiano</span></div>
+      <div class="arch-arrow" aria-hidden="true">→</div>
+      <div class="arch-node"><svg class="ic"><use href="#i-globe"/></svg><b>CERCALO</b><span>Interfaccia aperta, prompt e connettori pubblici</span></div>
+      <div class="arch-arrow" aria-hidden="true">→</div>
+      <div class="arch-node ai-node"><svg class="ic"><use href="#i-cpu"/></svg><b>Il tuo motore AI</b><span>BYOK: OpenRouter, endpoint compatibile o modello locale</span></div>
+      <div class="arch-arrow" aria-hidden="true">→</div>
+      <div class="arch-node"><svg class="ic"><use href="#i-server"/></svg><b>Connettori portali</b><span>API, feed ufficiali o accordi con le piattaforme</span></div>
+      <div class="arch-arrow" aria-hidden="true">→</div>
+      <div class="arch-node"><svg class="ic"><use href="#i-tag"/></svg><b>Portali nel mondo</b><span>Contatto e pagamento sul portale originale</span></div>
+    </div>
+
+    <div class="principles">
+      <div class="principle">
+        <svg class="ic"><use href="#i-key"/></svg>
+        <h3>BYOK, costi onesti</h3>
+        <p>Chi ospita CERCALO non paga i token di tutti. Ogni utente usa la propria chiave o un modello locale
+          gratuito: così il progetto può restare gratuito senza diventare un servizio a pagamento.</p>
+      </div>
+      <div class="principle">
+        <svg class="ic"><use href="#i-scale"/></svg>
+        <h3>Niente scraping aggressivo</h3>
+        <p>I portali si collegano tramite API, feed o accordi. Dove un portale è chiuso, CERCALO prepara la ricerca
+          già compilata e ti manda lì, invece di aggirare le sue regole.</p>
+      </div>
+      <div class="principle">
+        <svg class="ic"><use href="#i-lock"/></svg>
+        <h3>Privacy e controllo</h3>
+        <p>Chiave e ricerche restano nel tuo browser o nella tua installazione. Codice, prompt e documentazione
+          aperti con licenza MIT: chiunque può leggerli, correggerli e adattarli.</p>
+      </div>
+      <div class="principle">
+        <svg class="ic"><use href="#i-lang"/></svg>
+        <h3>Traduzione in entrambe le direzioni</h3>
+        <p>La richiesta viene cercata con sinonimi e traduzioni in più lingue; gli annunci tornano tradotti in
+          italiano, con il messaggio al venditore già pronto nella sua lingua.</p>
+      </div>
+      <div class="principle">
+        <svg class="ic"><use href="#i-truck"/></svg>
+        <h3>Costo totale, non prezzo vetrina</h3>
+        <p>Prezzo, spedizione, dazi e commissioni stimati in un unico totale nella tua valuta: un annuncio lontano
+          e economico può costare più di uno vicino, e l'AI lo rende visibile.</p>
+      </div>
+      <div class="principle">
+        <svg class="ic"><use href="#i-users"/></svg>
+        <h3>Chi cerca, chi possiede</h3>
+        <p>Oltre ai portali, la richiesta pubblica «Cerco…» raggiunge chi l'oggetto ce l'ha già ma non lo ha mai
+          messo in vendita: privati, negozi dell'usato, collezionisti.</p>
+      </div>
+    </div>
+
+    <div class="roadmap" id="roadmap">
+      <h3>Dalla demo ai portali veri</h3>
+      <div class="road">
+        <div class="road-step now">
+          <span class="badge soft">Oggi</span>
+          <b>Mockup con dati demo</b>
+          <span>Flusso completo e cliccabile: motore BYOK, AI simulata, risultati inventati, caccia e documenti.</span>
+        </div>
+        <div class="road-step">
+          <span class="badge green">Passo 2</span>
+          <b>Primi connettori ufficiali</b>
+          <span>Portali con API o feed pubblici, valute e spedizioni reali, deduplica su annunci veri.</span>
+        </div>
+        <div class="road-step">
+          <span class="badge green">Passo 3</span>
+          <b>Accordi e portali locali</b>
+          <span>Piattaforme dei singoli Paesi, librerie e negozi specializzati, stime dazi più precise.</span>
+        </div>
+        <div class="road-step">
+          <span class="badge green">Passo 4</span>
+          <b>Caccia e comunità</b>
+          <span>Avvisi veri, richieste pubbliche «Cerco…» con identità verificata e regole anti-truffa.</span>
+        </div>
+      </div>
+      <div class="note warn" style="margin-top:22px">
+        <svg class="ic"><use href="#i-alert"/></svg>
+        <span><strong>Limite dichiarato:</strong> non tutti i portali permettono di leggere gli annunci in automatico.
+          La versione reale partirà da quelli accessibili in modo lecito, senza promesse impossibili.</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <b>CERCALO</b>
+      <p>Dicci cosa cerchi. Lo cerchiamo in tutto il mondo. Progetto gratuito e open source, motore AI BYOK.</p>
+    </div>
+    <p>Mockup dimostrativo: annunci, prezzi, portali, punteggi e avvisi sono dati demo inventati.
+      Nessuna ricerca reale, nessuna chiave AI richiesta, salvata o inviata.</p>
+  </div>
+</footer>
+
+<div class="modal-back" id="modal-back" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal" id="modal-box"></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-let engine='Demo senza chiave', example='book';
-const examples={book:'Cerco una copia usata de “Il deserto dei Tartari” di Dino Buzzati, edizione italiana Mondadori, buone condizioni, massimo CHF 35 spedizione inclusa.',tool:'Cerco un trapano avvitatore usato Makita 18V, funzionante, con almeno una batteria, massimo CHF 90 spedizione inclusa.',part:'Cerco il coperchio batteria per una fotocamera analogica Canon AE-1, anche usato, spedizione in Svizzera.'};
-const icons={book:'▤',tool:'⚙',part:'◎'};
-const baseResults=[
-['Italia','Portale annunci demo','Il deserto dei Tartari — Mondadori, usato buono','The Tartar Steppe — Mondadori Italian edition',18,7,0,96,4,'Edizione e lingua corrette; chiedere foto della copertina.'],
-['Svizzera','Mercatino demo','Dino Buzzati, Il deserto dei Tartari','Italian edition, good condition',24,6,0,94,2,'Consegna rapida; prezzo totale entro budget.'],
-['Germania','Libri usati demo','Die Tatarenwüste / italienische Ausgabe','Italian edition listed in German',15,9,1,91,6,'Titolo tradotto dal venditore; verificare ISBN.'],
-['Francia','Bouquiniste demo','Le Désert des Tartares — édition italienne','Italian edition, seller in France',16,10,1,89,7,'Buone condizioni dichiarate; dazi stimati.'],
-['Spagna','Segunda mano demo','El desierto de los tártaros — edición italiana','Italian edition',14,12,1,86,9,'Spedizione lenta; chiedere imballo rigido.'],
-['Regno Unito','Used books demo','The Tartar Steppe — Italian Mondadori','Italian language copy',19,11,3,84,8,'Costo totale vicino al limite.'],
-['Stati Uniti','Marketplace demo','Il deserto dei Tartari Italian edition','Imported Italian edition',22,18,4,78,14,'Spedizione cara: conviene solo se copia rara.'],
-['Giappone','Collezionismo demo','Buzzati Italian edition, imported','Italian edition from Japan',27,16,4,74,16,'Fuori budget totale; tenuto per completezza.']];
-let results=baseResults.map((r,i)=>({id:i,country:r[0],portal:r[1],title:r[2],translated:r[3],price:r[4],ship:r[5],duty:r[6],score:r[7],days:r[8],note:r[9]}));
-function go(n){$$('.panel').forEach(p=>p.classList.toggle('active',p.id==='step'+n));$$('.stepbtn').forEach(b=>b.classList.toggle('active',+b.dataset.go===n));window.scrollTo({top:0,behavior:'smooth'});if(n===5)updatePublic()}
-$$('[data-go]').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.go)));
-$$('#engines .choice').forEach(c=>c.onclick=()=>{$$('#engines .choice').forEach(x=>x.classList.remove('selected'));c.classList.add('selected');engine=c.dataset.engine;$('#engineName').textContent=engine});
-$$('.example').forEach(b=>b.onclick=()=>{$$('.example').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');example=b.dataset.example;$('#query').value=examples[example];renderResults()});
-$('#photoBtn').onclick=()=>{$('#photo').innerHTML='<strong>✓</strong><b>Foto demo aggiunta</b><p class="meta">Simulazione: nessun file caricato o analizzato.</p>'};
-const logs=['Interpretazione richiesta: oggetto, edizione/modello, lingua, condizioni e budget.','Varianti generate: titolo originale, traduzioni, sinonimi, ISBN/modello e possibili errori dei venditori.','Query preparate in italiano, inglese, tedesco, francese, spagnolo e giapponese.','Portali demo interrogati in Italia, Svizzera, Germania, Francia, Spagna, Regno Unito, USA e Giappone.','Annunci tradotti e normalizzati: valuta, condizioni, venditore e tempi.','Duplicati raggruppati: stesso oggetto pubblicato su più portali.','Costo totale stimato: prezzo + spedizione + dazi/commissioni.','Compatibilità spiegata e rischi segnalati prima del contatto.'];
-function resetLog(done=false){$('#log').innerHTML=logs.map((l,i)=>`<div class="${done?'done':''}"><span class="ok">${done?'✓':'○'}</span> ${l}</div>`).join('');$('#bar').style.width=done?'100%':'0%';$('#toResults').disabled=!done;$('#aiTitle').textContent=done?'Ricerca demo completata':'Pronta a cercare'}
-resetLog(false);
-async function runAi(){go(3);resetLog(false);$('#runAi').disabled=true;const rows=$$('#log div');for(let i=0;i<rows.length;i++){await new Promise(r=>setTimeout(r,420));rows[i].classList.add('done');rows[i].querySelector('.ok').textContent='✓';$('#bar').style.width=((i+1)/rows.length*100)+'%';$('#aiTitle').textContent=logs[i].split(':')[0]}await new Promise(r=>setTimeout(r,350));$('#aiTitle').textContent='Ricerca demo completata';$('#toResults').disabled=false;$('#runAi').disabled=false}
-$('#runAi').onclick=runAi;$('#startSearch').onclick=runAi;
-function total(r){return r.price+($('#landed').checked?r.ship+r.duty:0)}
-function renderResults(){let list=[...results];const c=$('#country').value;if(c)list=list.filter(r=>r.country===c);const s=$('#sort').value;list.sort((a,b)=>s==='total'?total(a)-total(b):s==='delivery'?a.days-b.days:b.score-a.score);
-$('#results').innerHTML=list.map(r=>`<article class="result"><div class="thumb">${icons[example]}</div><div class="result-top"><div><span class="pill">${r.country} · demo</span><h3>${r.title}</h3><p class="meta">${r.translated}<br>${r.portal} · consegna stimata ${r.days} giorni</p></div><div class="score">${r.score}%</div></div><div class="price"><div><small>Prezzo</small><b>CHF ${r.price}</b></div><div><small>Spedizione</small><b>CHF ${r.ship}</b></div><div><small>Dazi stimati</small><b>CHF ${r.duty}</b></div><div><small>Totale</small><b class="total">CHF ${total(r)}</b></div></div><p class="note">${r.note}</p><button class="btn secondary" onclick="openDetail(${r.id})">Perché l'AI lo propone</button></article>`).join('')||'<p>Nessun risultato demo per questo filtro.</p>'}
-[...new Set(results.map(r=>r.country))].forEach(c=>$('#country').insertAdjacentHTML('beforeend',`<option>${c}</option>`));
-['sort','country','landed'].forEach(id=>$('#'+id).addEventListener('change',renderResults));renderResults();
-window.openDetail=id=>{const r=results[id];$('#detailBody').innerHTML=`<div class="demo">Dettaglio demo</div><h2>${r.title}</h2><p class="meta">${r.country} · ${r.portal} · compatibilità ${r.score}%</p><h3>Perché l'AI lo propone</h3><p>Corrisponde a oggetto, lingua/edizione o modello richiesti. Costo totale demo CHF ${r.price+r.ship+r.duty}, consegna stimata ${r.days} giorni.</p><p class="note">${r.note}</p><h3>Messaggio tradotto pronto da rivedere</h3><p class="msg">Buongiorno, l'articolo è ancora disponibile? Può confermare edizione/modello, condizioni reali e costo totale con spedizione verso ${$('#destination').value}? Grazie.</p><button class="btn" onclick="alert('Demo: nella versione reale si aprirebbe il portale originale.')">Vai al portale originale (demo)</button>`;$('#detail').showModal()};
-$('#closeDetail').onclick=()=>$('#detail').close();
-function updatePublic(){$('#publicRequest').textContent='Cerco: '+$('#query').value+'\nConsegna: '+$('#destination').value+' · Budget: '+$('#budget').value}
-let hunt=true;$('#toggleHunt').onclick=e=>{hunt=!hunt;$('#huntStatus').textContent=hunt?'● Attiva':'● In pausa';e.target.textContent=hunt?'Metti in pausa':'Riprendi caccia'};
-$('#simulateAlert').onclick=()=>{const a=$('#alertBox');a.hidden=false;a.textContent='Nuovo avviso demo: trovato un annuncio compatibile al 95%, totale stimato CHF 29. Nessun annuncio reale.'};
-$('#publishDemo').onclick=()=>{$('#publishState').textContent='Anteprima demo pubblicata solo in questa pagina. Nulla è stato inviato online.'};
-function download(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));a.download=name;a.click();URL.revokeObjectURL(a.href)}
-$$('.download').forEach(b=>b.onclick=()=>{const q=$('#query').value;const docs={compare:`CERCALO — Confronto risultati (DEMO)\n\nRichiesta: ${q}\n\n`+results.map(r=>`${r.country} · ${r.title} · compatibilità ${r.score}% · totale CHF ${r.price+r.ship+r.duty}`).join('\n'),seller:`CERCALO — Domande al venditore (DEMO)\n\nRichiesta: ${q}\n\n- È ancora disponibile?\n- Edizione/modello e condizioni sono quelli dell'annuncio?\n- Può inviare foto reali?\n- Qual è il costo totale con spedizione e dazi?\n- Quali sono tempi e protezione acquisto?`,safe:`CERCALO — Piano di acquisto sicuro (DEMO)\n\n1. Verifica foto, edizione/modello e condizioni.\n2. Confronta costo totale, non solo prezzo.\n3. Usa pagamento e protezione del portale originale.\n4. Non pagare fuori piattaforma.\n5. Conserva messaggi, ricevuta e tracking.`};download('cercalo-'+b.dataset.doc+'-demo.txt',docs[b.dataset.doc])});
-const params=new URLSearchParams(location.search);if(params.get('shot')==='1')document.body.classList.add('shot');if(params.get('example')&&examples[params.get('example')]){document.querySelector(`[data-example="${params.get('example')}"]`).click()}if(params.get('done')==='1')resetLog(true);if(params.get('step'))go(+params.get('step'));
-</script></body></html>
+(function(){
+"use strict";
+var $=function(s,c){return (c||document).querySelector(s)};
+var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function chf(n){return "CHF "+n.toFixed(2).replace(".",",")}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+var toastTimer=null;
+function toast(msg){var t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){t.classList.remove("show")},3600)}
+
+/* ---------------- DEMO DATA (inventati) ---------------- */
+var EXAMPLES={
+book:{
+  label:"Libro raro",
+  query:"Cerco una copia usata de Il deserto dei Tartari, edizione italiana Mondadori, buone condizioni, massimo CHF 35 spedizione inclusa.",
+  budget:35, condition:"Usato, buone condizioni",
+  identified:"Libro · «Il deserto dei Tartari» di Dino Buzzati · edizione italiana Mondadori (Oscar / Medusa) · usato accettato",
+  variants:["Oscar Mondadori tascabile","Medusa Mondadori rilegata","ristampe Mondadori anni '70-'90"],
+  translations:[["IT","Il deserto dei Tartari Mondadori"],["EN","The Tartar Steppe Italian edition"],["DE","Die Tatarenwüste italienisch"],["FR","Le Désert des Tartares italien"],["ES","El desierto de los tártaros italiano"],["JA","タタール人の砂漠 イタリア語版"]],
+  photo:"Foto simulata: copertina Oscar Mondadori riconosciuta (demo).",
+  art:"book",
+  results:[
+   {id:"b1",titleIt:"Il deserto dei Tartari — Oscar Mondadori, buone condizioni",titleOrig:"Il deserto dei Tartari - Dino Buzzati - Oscar Mondadori",portal:"Subito",country:"Italia",city:"Torino",cond:"Buone",priceOrig:"€ 12,00",price:11.40,ship:8.90,duties:1.60,score:94,seller:"libreria.torino (demo)",rating:"4,9/5 · 212 vendite",delivery:"4-7 giorni",days:5,risk:"ok",riskText:"Edizione e lingua corrette, foto della copertina e del dorso presenti.",why:"Edizione Oscar Mondadori in italiano, condizioni dichiarate buone, totale sotto budget.",dup:"Stesso annuncio anche su un secondo portale italiano: raggruppato, mostrato una volta sola."},
+   {id:"b2",titleIt:"Il deserto dei Tartari — Medusa Mondadori rilegata",titleOrig:"Buzzati, Il deserto dei Tartari, Medusa Mondadori gebunden",portal:"eBay.de",country:"Germania",city:"Monaco",cond:"Ottime",priceOrig:"€ 18,50",price:17.60,ship:9.40,duties:2.10,score:91,seller:"buchantiquariat-m (demo)",rating:"99,8% positivi",delivery:"5-9 giorni",days:7,risk:"ok",riskText:"Venditore professionale, reso accettato. Verificare anno di edizione.",why:"Edizione Medusa rilegata, variante accettata, condizioni ottime dichiarate.",dup:""},
+   {id:"b3",titleIt:"Il deserto dei Tartari — Oscar Mondadori, come nuovo",titleOrig:"Il deserto dei Tartari Mondadori Oscar, wie neu",portal:"Tutti.ch",country:"Svizzera",city:"Bellinzona",cond:"Come nuovo",priceOrig:"CHF 22,00",price:22.00,ship:7.00,duties:0,score:90,seller:"privato TI (demo)",rating:"Profilo verificato",delivery:"2-3 giorni",days:2,risk:"ok",riskText:"Nessun dazio: spedizione interna svizzera. Ritiro possibile in Ticino.",why:"Vicino a te, nessun dazio, consegna rapida; prezzo oggetto più alto ma totale competitivo.",dup:""},
+   {id:"b4",titleIt:"Il deserto dei Tartari — edizione Mondadori, segni d'uso",titleOrig:"Le Désert des Tartares - édition italienne Mondadori",portal:"Leboncoin",country:"Francia",city:"Lione",cond:"Buone",priceOrig:"€ 9,00",price:8.55,ship:13.20,duties:1.70,score:84,seller:"bouquiniste69 (demo)",rating:"4,7/5",delivery:"6-10 giorni",days:8,risk:"warn",riskText:"Spedizione cara rispetto al prezzo: il totale resta però sotto budget.",why:"Prezzo oggetto basso, edizione italiana confermata nella descrizione tradotta.",dup:""},
+   {id:"b5",titleIt:"Il deserto dei Tartari — Oscar Mondadori",titleOrig:"Il deserto dei tartari Buzzati Mondadori",portal:"Wallapop",country:"Spagna",city:"Barcellona",cond:"Buone",priceOrig:"€ 10,00",price:9.50,ship:14.80,duties:1.90,score:82,seller:"librosbcn (demo)",rating:"4,8/5",delivery:"7-12 giorni",days:9,risk:"warn",riskText:"Chiedere foto del frontespizio per confermare l'edizione prima di pagare.",why:"Titolo e editore corrispondono; foto poco dettagliate abbassano il punteggio.",dup:""},
+   {id:"b6",titleIt:"Il deserto dei Tartari — Medusa Mondadori 1940 circa",titleOrig:"Il deserto dei Tartari, Medusa Mondadori, early printing",portal:"AbeBooks",country:"Regno Unito",city:"Londra",cond:"Da verificare",priceOrig:"£ 38,00",price:42.90,ship:11.50,duties:4.30,score:76,seller:"rarebooks-london (demo)",rating:"5 stelle libreria",delivery:"6-11 giorni",days:8,risk:"warn",riskText:"Possibile stampa d'epoca: interessante ma sopra budget e da autenticare.",why:"Edizione prestigiosa ma fuori budget; l'AI la mostra segnalando lo scostamento.",dup:""},
+   {id:"b7",titleIt:"Il deserto dei Tartari — Oscar Mondadori, spedizione USA",titleOrig:"Il Deserto dei Tartari (Italian Edition) Mondadori paperback",portal:"eBay.com",country:"Stati Uniti",city:"Chicago",cond:"Ottime",priceOrig:"$ 16,99",price:15.10,ship:24.60,duties:3.10,score:71,seller:"italianbooks-us (demo)",rating:"99,5% positivi",delivery:"12-20 giorni",days:16,risk:"warn",riskText:"La spedizione intercontinentale rende il totale il più alto del confronto.",why:"Oggetto giusto, logistica sfavorevole: esempio di perché conta il costo totale.",dup:""},
+   {id:"b8",titleIt:"Edizione giapponese — NON è quella cercata",titleOrig:"タタール人の砂漠 ブッツァーティ (edizione giapponese)",portal:"Mercari",country:"Giappone",city:"Osaka",cond:"Ottime",priceOrig:"¥ 1.800",price:10.40,ship:16.90,duties:2.20,score:38,seller:"mercari-seller (demo)",rating:"4,9/5",delivery:"14-25 giorni",days:19,risk:"bad",riskText:"Lingua giapponese: l'AI la esclude dai consigliati ma la mostra per trasparenza.",why:"Stesso romanzo, lingua sbagliata: compatibilità bassa dichiarata apertamente.",dup:""}
+  ],
+  offers:[
+   {who:"Elena R. (demo)",where:"Varese, Italia",text:"Ho la copia Oscar Mondadori di mio padre, in buone condizioni. Non l'ho mai messa in vendita: se ti interessa ti mando le foto.",price:"CHF 15 + spedizione"},
+   {who:"Libreria dell'usato (demo)",where:"Lugano, Svizzera",text:"Ne abbiamo una copia Medusa in negozio, non ancora catalogata online. Puoi passare a vederla.",price:"CHF 25, ritiro in negozio"}
+  ],
+  alert:{portal:"Ricardo",country:"Svizzera",text:"Nuova copia Oscar Mondadori pubblicata a Zurigo (demo)",total:26.50,score:93}
+},
+tool:{
+  label:"Attrezzo usato",
+  query:"Cerco un trapano avvitatore a batteria Bosch GSR 18V-55 usato e funzionante, con almeno una batteria, massimo CHF 90 spedizione inclusa.",
+  budget:90, condition:"Usato, buone condizioni",
+  identified:"Attrezzo · trapano avvitatore Bosch Professional GSR 18V-55 · 18V · usato funzionante · batteria richiesta",
+  variants:["GSR 18V-55 con 2 batterie","GSR 18V-55 solo corpo (batteria a parte)","set in valigetta L-Boxx"],
+  translations:[["IT","Bosch GSR 18V-55 usato"],["EN","Bosch GSR 18V-55 cordless drill used"],["DE","Bosch GSR 18V-55 Akku-Bohrschrauber gebraucht"],["FR","perceuse visseuse Bosch GSR 18V-55 occasion"],["ES","taladro atornillador Bosch GSR 18V-55 usado"],["JA","ボッシュ GSR 18V-55 中古"]],
+  photo:"Foto simulata: etichetta Bosch Professional GSR 18V-55 riconosciuta (demo).",
+  art:"tool",
+  results:[
+   {id:"t1",titleIt:"Bosch GSR 18V-55 con 2 batterie e caricatore",titleOrig:"Bosch GSR 18V-55 Akku-Bohrschrauber, 2 Akkus, Ladegerät",portal:"Kleinanzeigen",country:"Germania",city:"Friburgo",cond:"Ottime",priceOrig:"€ 65,00",price:61.80,ship:14.50,duties:6.00,score:95,seller:"werkzeug-freiburg (demo)",rating:"Profilo dal 2019",delivery:"4-7 giorni",days:5,risk:"ok",riskText:"Foto di batterie e caricatore presenti; chiedere stato di carica residua.",why:"Modello esatto, due batterie incluse, totale sotto budget.",dup:"Duplicato su eBay.de dello stesso venditore: raggruppato."},
+   {id:"t2",titleIt:"Bosch GSR 18V-55, una batteria, valigetta",titleOrig:"Trapano avvitatore Bosch GSR 18V-55 con batteria",portal:"Subito",country:"Italia",city:"Como",cond:"Buone",priceOrig:"€ 55,00",price:52.30,ship:11.00,duties:5.00,score:92,seller:"privato CO (demo)",rating:"4,8/5",delivery:"3-6 giorni",days:4,risk:"ok",riskText:"Vicino al confine: possibile anche ritiro di persona.",why:"Modello esatto e vicino; una sola batteria, come da richiesta minima.",dup:""},
+   {id:"t3",titleIt:"Bosch GSR 18V-55 in L-Boxx, come nuovo",titleOrig:"Bosch Professional GSR 18V-55 L-Boxx, neuwertig",portal:"Ricardo",country:"Svizzera",city:"San Gallo",cond:"Come nuovo",priceOrig:"CHF 79,00",price:79.00,ship:9.00,duties:0,score:91,seller:"ricardo-seller (demo)",rating:"98,9% positivi",delivery:"2-4 giorni",days:3,risk:"ok",riskText:"Asta in corso (demo): il prezzo può salire. Nessun dazio interno.",why:"Condizioni migliori del confronto e nessun dazio; prezzo da asta da monitorare.",dup:""},
+   {id:"t4",titleIt:"Bosch GSR 18V-55 solo corpo macchina",titleOrig:"Perceuse visseuse Bosch GSR 18V-55 sans batterie",portal:"Leboncoin",country:"Francia",city:"Strasburgo",cond:"Buone",priceOrig:"€ 42,00",price:39.90,ship:13.80,duties:4.20,score:74,seller:"bricolage67 (demo)",rating:"4,6/5",delivery:"5-9 giorni",days:7,risk:"warn",riskText:"Senza batteria: non rispetta la richiesta, serve comprarne una a parte.",why:"Prezzo basso ma incompleto; l'AI segnala il costo nascosto della batteria.",dup:""},
+   {id:"t5",titleIt:"Bosch GSR 18V-55 con batteria 4Ah",titleOrig:"Taladro Bosch GSR 18V-55 con batería 4Ah",portal:"Wallapop",country:"Spagna",city:"Valencia",cond:"Ottime",priceOrig:"€ 58,00",price:55.10,ship:17.90,duties:5.70,score:86,seller:"herramientasvlc (demo)",rating:"4,9/5",delivery:"7-12 giorni",days:9,risk:"ok",riskText:"Batteria maggiorata inclusa; tempi di consegna lunghi.",why:"Set completo e ben tenuto, penalizzato solo dalla distanza.",dup:""},
+   {id:"t6",titleIt:"Bosch GSR 18V-55 ricondizionato dal produttore",titleOrig:"Bosch GSR 18V-55 refurbished, 1 battery, warranty",portal:"eBay.co.uk",country:"Regno Unito",city:"Manchester",cond:"Ottime",priceOrig:"£ 69,99",price:79.00,ship:15.40,duties:7.50,score:83,seller:"tools-refurb-uk (demo)",rating:"99,7% positivi",delivery:"6-10 giorni",days:8,risk:"warn",riskText:"Presa del caricatore UK: serve adattatore. Totale sopra budget.",why:"Garanzia inclusa ma totale oltre budget e spina non compatibile.",dup:""},
+   {id:"t7",titleIt:"Bosch GSR 18V-55 nuovo sigillato",titleOrig:"Bosch GSR 18V-55 cordless drill new sealed",portal:"eBay.com",country:"Stati Uniti",city:"Ohio",cond:"Nuovo",priceOrig:"$ 89,00",price:79.10,ship:31.00,duties:8.60,score:68,seller:"powertools-us (demo)",rating:"99,4% positivi",delivery:"12-21 giorni",days:16,risk:"warn",riskText:"Caricatore 110V USA e spedizione cara: totale molto sopra budget.",why:"Nuovo, ma logistica e voltaggio lo rendono poco sensato dall'Europa.",dup:""},
+   {id:"t8",titleIt:"Bosch GSR 18V-50 — modello diverso",titleOrig:"ボッシュ GSR 18V-50 中古 (GSR 18V-50 usato)",portal:"Yahoo! Auctions",country:"Giappone",city:"Nagoya",cond:"Buone",priceOrig:"¥ 7.500",price:43.30,ship:28.40,duties:5.60,score:52,seller:"auction-jp (demo)",rating:"4,8/5",delivery:"15-28 giorni",days:21,risk:"bad",riskText:"È il GSR 18V-50, non il 55 cercato: coppia inferiore, l'AI lo declassa.",why:"Nome quasi identico, modello diverso: trappola classica che l'AI intercetta.",dup:""}
+  ],
+  offers:[
+   {who:"Marco T. (demo)",where:"Mendrisio, Svizzera",text:"Ho il GSR 18V-55 con due batterie, lo uso poco da quando ho cambiato lavoro. Posso fartelo provare.",price:"CHF 70, ritiro a mano"},
+   {who:"Officina meccanica (demo)",where:"Varese, Italia",text:"Ne abbiamo uno di scorta in officina, funzionante. Foto e video di prova su richiesta.",price:"CHF 60 + spedizione"}
+  ],
+  alert:{portal:"Tutti.ch",country:"Svizzera",text:"GSR 18V-55 con 2 batterie pubblicato a Lugano (demo)",total:74.00,score:96}
+},
+part:{
+  label:"Pezzo di ricambio",
+  query:"Cerco un carburatore Dell'Orto SHBC 19.19 per Vespa PK 125, originale e completo, anche usato purché revisionabile, massimo CHF 120 spedizione inclusa.",
+  budget:120, condition:"Anche da riparare / per pezzi",
+  identified:"Ricambio · carburatore Dell'Orto SHBC 19.19 · Vespa PK 125 · originale completo · revisionabile accettato",
+  variants:["SHBC 19.19 E (con starter elettrico)","SHBC 19.19 con collettore","kit revisione guarnizioni incluso"],
+  translations:[["IT","carburatore Dell'Orto SHBC 19.19 Vespa PK"],["EN","Dell'Orto SHBC 19.19 carburetor Vespa PK125"],["DE","Dell'Orto SHBC 19.19 Vergaser Vespa PK"],["FR","carburateur Dell'Orto SHBC 19.19 Vespa"],["ES","carburador Dell'Orto SHBC 19.19 Vespa"],["JA","デロルト SHBC 19.19 キャブレター ベスパ"]],
+  photo:"Foto simulata: corpo carburatore con marcatura SHBC 19.19 riconosciuta (demo).",
+  art:"part",
+  results:[
+   {id:"p1",titleIt:"Dell'Orto SHBC 19.19 originale, completo, da revisionare",titleOrig:"Carburatore Dell'Orto SHBC 19.19 Vespa PK 125 originale",portal:"Subito",country:"Italia",city:"Pisa",cond:"Buone",priceOrig:"€ 70,00",price:66.50,ship:12.50,duties:6.20,score:94,seller:"vespa-ricambi-pi (demo)",rating:"4,9/5 · 340 vendite",delivery:"4-7 giorni",days:5,risk:"ok",riskText:"Foto della marcatura SHBC presenti; prevedere kit guarnizioni.",why:"Originale completo e marcatura verificabile dalle foto, totale sotto budget.",dup:"Stesso pezzo anche su eBay.it: raggruppato in un'unica scheda."},
+   {id:"p2",titleIt:"Dell'Orto SHBC 19.19 nuovo, negozio specializzato",titleOrig:"Dell'Orto SHBC 19.19 Vergaser Vespa PK125 neu",portal:"SIP Scootershop",country:"Germania",city:"Landsberg",cond:"Nuovo",priceOrig:"€ 94,90",price:90.20,ship:13.90,duties:8.10,score:92,seller:"negozio specializzato (demo)",rating:"Recensioni verificate",delivery:"3-6 giorni",days:4,risk:"ok",riskText:"Nuovo con garanzia del negozio; totale vicino al limite di budget.",why:"La scelta senza sorprese: nuovo, originale, venditore specializzato.",dup:""},
+   {id:"p3",titleIt:"SHBC 19.19 E con starter elettrico",titleOrig:"Carburateur Dell'Orto SHBC 19.19 E Vespa PK",portal:"Leboncoin",country:"Francia",city:"Grenoble",cond:"Ottime",priceOrig:"€ 62,00",price:58.90,ship:14.60,duties:5.80,score:85,seller:"scooter38 (demo)",rating:"4,7/5",delivery:"5-9 giorni",days:7,risk:"warn",riskText:"Versione E con starter elettrico: verificare compatibilità con il tuo impianto.",why:"Buon prezzo, ma variante da confermare prima dell'acquisto.",dup:""},
+   {id:"p4",titleIt:"Dell'Orto SHBC 19.19 revisionato e collaudato",titleOrig:"Carburador Dell'Orto SHBC 19.19 revisado Vespa PK",portal:"Wallapop",country:"Spagna",city:"Alicante",cond:"Ottime",priceOrig:"€ 78,00",price:74.10,ship:16.80,duties:7.10,score:88,seller:"vespaalicante (demo)",rating:"5,0/5",delivery:"7-12 giorni",days:9,risk:"ok",riskText:"Revisionato con guarnizioni nuove dichiarate; chiedere video del collaudo.",why:"Pronto da montare secondo il venditore, totale sotto budget.",dup:""},
+   {id:"p5",titleIt:"SHBC 19.19 usato, venditore svizzero",titleOrig:"Dell'Orto SHBC 19.19 Vespa PK125 gebraucht",portal:"Tutti.ch",country:"Svizzera",city:"Winterthur",cond:"Buone",priceOrig:"CHF 95,00",price:95.00,ship:8.50,duties:0,score:89,seller:"privato ZH (demo)",rating:"Profilo verificato",delivery:"2-4 giorni",days:3,risk:"ok",riskText:"Nessun dazio; prezzo oggetto più alto ma consegna rapida.",why:"Vicino e senza dazi: totale competitivo nonostante il prezzo pieno.",dup:""},
+   {id:"p6",titleIt:"Dell'Orto SHBC 19.19 nuovo, spedizione dal Regno Unito",titleOrig:"Dell'Orto SHBC 19.19 carburettor Vespa PK125 new",portal:"eBay.co.uk",country:"Regno Unito",city:"Leeds",cond:"Nuovo",priceOrig:"£ 84,00",price:94.80,ship:16.20,duties:8.70,score:80,seller:"scooterparts-uk (demo)",rating:"99,8% positivi",delivery:"6-11 giorni",days:8,risk:"warn",riskText:"Totale sopra budget per dazi e spedizione post-Brexit.",why:"Pezzo giusto e nuovo, ma il totale supera il limite impostato.",dup:""},
+   {id:"p7",titleIt:"SHBC 19.19 con collettore, dagli Stati Uniti",titleOrig:"Dellorto SHBC 19.19 carburetor with manifold Vespa PK",portal:"ScooterWest",country:"Stati Uniti",city:"San Diego",cond:"Nuovo",priceOrig:"$ 119,00",price:105.80,ship:34.50,duties:11.00,score:72,seller:"negozio USA (demo)",rating:"Recensioni verificate",delivery:"12-20 giorni",days:15,risk:"warn",riskText:"Completo di collettore, ma spedizione e dazi portano il totale molto oltre.",why:"Set completo, logistica intercontinentale sfavorevole.",dup:""},
+   {id:"p8",titleIt:"Replica asiatica SHBC 19.19 — non originale",titleOrig:"SHBC 19.19 互換キャブレター (replica compatibile)",portal:"Mercari",country:"Giappone",city:"Kyoto",cond:"Nuovo",priceOrig:"¥ 4.980",price:28.80,ship:19.60,duties:3.80,score:45,seller:"mercari-jp (demo)",rating:"4,8/5",delivery:"14-26 giorni",days:20,risk:"bad",riskText:"Replica non originale: la richiesta chiedeva l'originale Dell'Orto.",why:"Prezzo tentatore, ma non è il pezzo originale cercato: l'AI lo segnala.",dup:""}
+  ],
+  offers:[
+   {who:"Gianni V. (demo)",where:"Como, Italia",text:"Ho un SHBC 19.19 smontato dalla mia PK, completo. Non l'ho mai annunciato perché non sapevo se servisse a qualcuno.",price:"CHF 65 + spedizione"},
+   {who:"Officina Vespa (demo)",where:"Chiasso, Svizzera",text:"Ne teniamo uno revisionato in magazzino per i clienti. Possiamo montarlo e provarlo.",price:"CHF 110 montato e provato"}
+  ],
+  alert:{portal:"eBay.it",country:"Italia",text:"SHBC 19.19 originale completo pubblicato a Bologna (demo)",total:82.40,score:93}
+}
+};
+
+var PORTALS=[["Subito","Italia"],["eBay.it","Italia"],["Tutti.ch","Svizzera"],["Ricardo","Svizzera"],
+["eBay.de","Germania"],["Kleinanzeigen","Germania"],["Leboncoin","Francia"],["Wallapop","Spagna"],
+["AbeBooks","Regno Unito"],["eBay.co.uk","Regno Unito"],["eBay.com","Stati Uniti"],["Mercari","Giappone"],
+["Yahoo! Auctions","Giappone"],["Negozi specializzati","Mondo"]];
+
+var ENGINES={
+ openrouter:{name:"OpenRouter",badge:"OpenRouter · BYOK",desc:"Collegheresti la tua chiave OpenRouter e sceglieresti il modello. Il consumo lo paghi tu al fornitore; CERCALO non vede né conserva la chiave.",
+   fields:[["Endpoint","https://openrouter.ai/api/v1"],["Modello","es. anthropic/claude-sonnet (esempio)"],["La tua chiave API","sk-or-•••••••••••• (campo disattivato nel mockup)"]]},
+ compatible:{name:"Endpoint OpenAI-compatible",badge:"Endpoint compatibile · BYOK",desc:"Qualsiasi fornitore con API in stile OpenAI: endpoint, modello e chiave sono tuoi. Utile per fornitori europei o gateway aziendali.",
+   fields:[["Endpoint","https://api.fornitore-esempio.eu/v1"],["Modello","nome-del-modello"],["La tua chiave API","•••••••••••• (campo disattivato nel mockup)"]]},
+ local:{name:"Modello locale (Ollama / LM Studio)",badge:"Modello locale · gratis",desc:"Il motore gira sul tuo computer: nessun costo per token e nessun dato che esce di casa. Qualità dipende dal modello e dall'hardware.",
+   fields:[["Endpoint locale","http://localhost:11434"],["Modello","es. llama / qwen locale (esempio)"],["Chiave API","Non serve per un modello locale"]]},
+ demo:{name:"Demo senza chiave",badge:"Demo senza chiave",desc:"Modalità del mockup: l'AI è simulata in questa pagina con dati demo. Nessuna chiave, nessuna chiamata reale, nessun costo.",
+   fields:[["Endpoint","Nessuno: simulazione locale"],["Modello","Simulatore demo integrato"],["Chiave API","Non richiesta"]]}
+};
+
+var state={engine:"demo",example:"book",photo:false,aiDone:false,includeCosts:true,huntPaused:false,publicOn:false,alertSimulated:false};
+var aiTimers=[];
+
+/* ---------------- navigation ---------------- */
+var ORDER=["engine","search","ai","results","hunt"];
+function go(name){
+  ORDER.forEach(function(n){
+    $("#panel-"+n).classList.toggle("active",n===name);
+  });
+  $$(".step-btn").forEach(function(b){
+    var n=b.getAttribute("data-go");
+    b.classList.toggle("active",n===name);
+    b.setAttribute("aria-selected",n===name?"true":"false");
+    b.classList.toggle("done",ORDER.indexOf(n)<ORDER.indexOf(name));
+  });
+  if(name==="results")renderResults();
+  if(name==="hunt")renderHunt();
+  var app=$("#app");var y=app.getBoundingClientRect().top+window.scrollY-84;
+  window.scrollTo({top:y,behavior:reduced?"auto":"smooth"});
+}
+document.addEventListener("click",function(e){
+  var t=e.target.closest("[data-go]");
+  if(t&&!t.disabled){go(t.getAttribute("data-go"))}
+});
+
+/* ---------------- engine ---------------- */
+function renderEngine(){
+  var e=ENGINES[state.engine];
+  $$(".engine-card").forEach(function(c){
+    var sel=c.getAttribute("data-engine")===state.engine;
+    c.classList.toggle("sel",sel);c.setAttribute("aria-checked",sel?"true":"false");
+  });
+  var html="<h3 style='margin:0 0 6px'>"+esc(e.name)+"</h3><p style='color:var(--muted);margin:0 0 16px'>"+esc(e.desc)+"</p><div class='grid3'>";
+  e.fields.forEach(function(f){
+    html+="<div class='field' style='margin:0'><label>"+esc(f[0])+" <span class='hint'>(demo)</span></label>"+
+      "<input type='text' value='"+esc(f[1])+"' disabled aria-label='"+esc(f[0])+" (disattivato nel mockup)'></div>";
+  });
+  html+="</div>";
+  if(state.engine!=="demo"){
+    html+="<p style='margin:14px 0 0'><button class='btn outline small' id='engine-to-demo'>Nel mockup continua in modalità demo</button></p>";
+  }else{
+    html+="<p style='margin:14px 0 0' class='badge green'>Pronto: nessuna chiave necessaria per la demo</p>";
+  }
+  $("#engine-detail").innerHTML=html;
+  $("#ai-engine-badge").textContent=e.badge;
+  var b=$("#engine-to-demo");
+  if(b)b.addEventListener("click",function(){state.engine="demo";renderEngine();toast("Modalità demo attiva: nessuna chiave richiesta.")});
+}
+$$(".engine-card").forEach(function(c){
+  c.addEventListener("click",function(){
+    state.engine=c.getAttribute("data-engine");renderEngine();
+    if(state.engine!=="demo")toast("Scelta registrata per la versione reale. Nel mockup si prosegue in demo, senza chiave.");
+  });
+});
+
+/* ---------------- search form ---------------- */
+function setExample(key){
+  state.example=key;state.photo=false;state.aiDone=false;state.alertSimulated=false;
+  var ex=EXAMPLES[key];
+  $$(".example-chip").forEach(function(c){c.classList.toggle("sel",c.getAttribute("data-example")===key)});
+  $("#q").value=ex.query;$("#budget").value=ex.budget;$("#condition").value=ex.condition;
+  $("#filter-budget").value="";$("#alert-price").value=ex.budget;
+  $("#photo-label").textContent="Nella versione reale l'AI riconoscerebbe modello ed edizione dalla foto. Qui la simuliamo.";
+  $("#to-results").disabled=true;
+  buildCountryFilter();renderResults();
+}
+$$(".example-chip").forEach(function(c){
+  c.addEventListener("click",function(){setExample(c.getAttribute("data-example"));toast("Esempio demo caricato: "+EXAMPLES[state.example].label+".")});
+});
+$("#photo-btn").addEventListener("click",function(){
+  state.photo=!state.photo;
+  $("#photo-label").textContent=state.photo?EXAMPLES[state.example].photo:"Nella versione reale l'AI riconoscerebbe modello ed edizione dalla foto. Qui la simuliamo.";
+  $("#photo-btn").innerHTML=state.photo?"Rimuovi foto simulata":"<svg class='ic sm'><use href='#i-camera'/></svg> Simula foto";
+  if(state.photo)toast("Foto simulata allegata alla richiesta (demo).");
+});
+function flipSwitch(el){var on=el.getAttribute("aria-checked")!=="true";el.setAttribute("aria-checked",on?"true":"false");return on}
+function switchOn(id){return $("#"+id).getAttribute("aria-checked")==="true"}
+$("#worldwide").addEventListener("click",function(){
+  $("#worldwide-hint").textContent=flipSwitch(this)?
+    "Nessun limite di Paese: contano costo totale e affidabilità.":
+    "Solo Svizzera e Paesi vicini: meno risultati, consegne più rapide.";
+});
+$("#start-search").addEventListener("click",function(){go("ai");runAI()});
+$("#rerun-ai").addEventListener("click",runAI);
+
+/* ---------------- AI simulation ---------------- */
+var AI_STEPS=[
+ ["Interpreta la richiesta","Oggetto, vincoli, budget e destinazione dalla tua frase in italiano."],
+ ["Identifica edizione / modello","Varianti accettabili e trappole da evitare: edizioni, modelli quasi omonimi, repliche."],
+ ["Genera sinonimi e traduzioni","La stessa ricerca in più lingue, con i termini che usano i venditori locali."],
+ ["Interroga i portali nel mondo","Marketplace, annunci usati, librerie, negozi specializzati e aste, Paese per Paese."],
+ ["Elimina i duplicati","Lo stesso annuncio su più portali diventa una sola scheda."],
+ ["Traduce e converte","Titoli e descrizioni in italiano, prezzi convertiti nella tua valuta."],
+ ["Calcola il costo totale reale","Spedizione, dazi e commissioni stimati fino alla tua destinazione."],
+ ["Punteggio e rischi","Compatibilità motivata, segnali di rischio e domande da fare al venditore."]
+];
+function buildAISteps(){
+  $("#ai-steps").innerHTML=AI_STEPS.map(function(s,i){
+    return "<li data-step='"+i+"'><span class='st'>"+(i+1)+"</span><span><b>"+esc(s[0])+"</b>"+esc(s[1])+"</span></li>";
+  }).join("");
+  $("#portal-cloud").innerHTML=PORTALS.map(function(p){
+    return "<span class='portal-chip' data-portal='"+esc(p[0])+"'><span class='pdot'></span>"+esc(p[0])+" · "+esc(p[1])+"</span>";
+  }).join("");
+  var ex=EXAMPLES[state.example];
+  $("#ai-translations").innerHTML=ex.translations.map(function(t){
+    return "<span><b>"+esc(t[0])+"</b> "+esc(t[1])+"</span>";
+  }).join("");
+}
+function logLine(html){
+  var log=$("#ai-log");var d=document.createElement("div");d.innerHTML=html;log.appendChild(d);
+  log.scrollTop=log.scrollHeight;
+}
+function runAI(){
+  aiTimers.forEach(clearTimeout);aiTimers=[];
+  buildAISteps();
+  var ex=EXAMPLES[state.example];
+  var q=$("#q").value.trim()||ex.query;
+  var dest=$("#destination").value.trim()||"Lugano, Svizzera";
+  var budget=parseFloat($("#budget").value)||ex.budget;
+  $("#ai-log").innerHTML="";
+  $("#ai-title").textContent="Il tuo motore AI sta cercando (simulazione)";
+  $("#ai-subtitle").textContent="Motore: "+ENGINES[state.engine].name+" · destinazione "+dest+" · budget "+chf(budget);
+  $("#to-results").disabled=true;state.aiDone=false;
+  var hits={};ex.results.forEach(function(r){hits[r.portal]=true});
+  var stepEls=$$("#ai-steps li");
+  var chips=$$("#portal-cloud .portal-chip");
+  var lines=[
+    ["<span class='t'>[demo]</span> Richiesta ricevuta: «"+esc(q)+"»"],
+    ["<span class='t'>[demo]</span> Interpretazione: "+esc(ex.identified)],
+    ["<span class='t'>[demo]</span> Varianti accettate: "+esc(ex.variants.join(" · "))],
+    ["<span class='t'>[demo]</span> Query generate in "+ex.translations.length+" lingue: "+ex.translations.map(function(t){return t[0]}).join(", ")],
+    ["<span class='t'>[demo]</span> Interrogo "+PORTALS.length+" portali e negozi in 8 Paesi…"],
+    ["<span class='t'>[demo]</span> Annunci grezzi raccolti: 47 (demo) → duplicati rimossi: 11 → schede uniche: 36"],
+    ["<span class='t'>[demo]</span> Traduzione titoli e descrizioni in italiano, conversione valute in CHF…"],
+    ["<span class='t'>[demo]</span> Stima spedizione + dazi verso "+esc(dest)+" per ogni annuncio…"],
+    ["<span class='ok'>[demo] Fatto:</span> "+ex.results.length+" risultati ordinati con punteggio di compatibilità motivato."]
+  ];
+  var delay=reduced?30:750;
+  function at(ms,fn){aiTimers.push(setTimeout(fn,ms))}
+  lines.forEach(function(l,i){
+    at(i*delay,function(){
+      if(i>0){stepEls[i-1].classList.remove("running");stepEls[i-1].classList.add("done");
+        stepEls[i-1].querySelector(".st").innerHTML="✓";}
+      if(i<stepEls.length)stepEls[i].classList.add("running");
+      logLine(l[0]);
+      var pct=Math.round(((i+1)/lines.length)*100);
+      $("#ai-bar").style.width=pct+"%";
+      $("#ai-progress").setAttribute("aria-valuenow",pct);
+      if(i===4){
+        chips.forEach(function(c,j){
+          at(j*(reduced?10:160),function(){c.classList.add("querying")});
+          at(j*(reduced?10:160)+520,function(){
+            c.classList.remove("querying");
+            c.classList.add(hits[c.getAttribute("data-portal")]?"hit":"empty");
+          });
+        });
+      }
+      if(i===lines.length-1){
+        stepEls.forEach(function(s){s.classList.remove("running");s.classList.add("done");s.querySelector(".st").innerHTML="✓"});
+        $("#ai-title").textContent="Ricerca demo completata";
+        $("#ai-subtitle").textContent=ex.results.length+" risultati da "+countCountries(ex)+" Paesi, ordinati per compatibilità e costo totale.";
+        $("#to-results").disabled=false;state.aiDone=true;
+        toast("Simulazione completata: guarda i risultati demo.");
+      }
+    });
+  });
+}
+function countCountries(ex){
+  var s={};ex.results.forEach(function(r){s[r.country]=1});return Object.keys(s).length;
+}
+
+/* ---------------- results ---------------- */
+function total(r){return state.includeCosts?r.price+r.ship+r.duties:r.price}
+function buildCountryFilter(){
+  var ex=EXAMPLES[state.example];var seen={};var opts="<option value=''>Tutti i Paesi</option>";
+  ex.results.forEach(function(r){if(!seen[r.country]){seen[r.country]=1;opts+="<option>"+esc(r.country)+"</option>"}});
+  $("#filter-country").innerHTML=opts;
+}
+var ART={
+ book:"<svg class='art' viewBox='0 0 120 140' aria-hidden='true'><rect x='22' y='10' width='76' height='120' rx='5' fill='#fdf6e9'/><rect x='22' y='10' width='12' height='120' fill='#e4572e'/><rect x='44' y='30' width='42' height='6' fill='#0f3d44'/><rect x='44' y='43' width='34' height='5' fill='#9db8b4'/><rect x='44' y='54' width='38' height='5' fill='#9db8b4'/><circle cx='65' cy='96' r='17' fill='none' stroke='#e99b2f' stroke-width='4'/></svg>",
+ tool:"<svg class='art' viewBox='0 0 150 120' aria-hidden='true'><rect x='18' y='34' width='72' height='34' rx='10' fill='#fdf6e9'/><rect x='90' y='42' width='26' height='18' rx='4' fill='#e99b2f'/><path d='M116 51h22' stroke='#fdf6e9' stroke-width='7' stroke-linecap='round'/><path d='M44 68l8 36h24l-6-36' fill='#e4572e'/><rect x='48' y='100' width='34' height='12' rx='3' fill='#0f3d44'/></svg>",
+ part:"<svg class='art' viewBox='0 0 140 120' aria-hidden='true'><rect x='34' y='26' width='62' height='62' rx='12' fill='#fdf6e9'/><circle cx='65' cy='57' r='19' fill='#0f3d44'/><circle cx='65' cy='57' r='9' fill='#e99b2f'/><rect x='56' y='8' width='18' height='20' rx='4' fill='#e4572e'/><path d='M96 44h26M96 70h20' stroke='#fdf6e9' stroke-width='8' stroke-linecap='round'/></svg>"
+};
+var GRADIENTS=["linear-gradient(120deg,#14606b,#0f3d44)","linear-gradient(120deg,#b45309,#e99b2f)",
+"linear-gradient(120deg,#7c3f21,#e4572e)","linear-gradient(120deg,#1d6a4f,#2a9d74)",
+"linear-gradient(120deg,#33566e,#5b8db8)","linear-gradient(120deg,#5b4a8a,#8a76c9)",
+"linear-gradient(120deg,#8a2f4b,#c25e7e)","linear-gradient(120deg,#3d5a2e,#7aa653)"];
+function renderResults(){
+  var ex=EXAMPLES[state.example];
+  var sort=$("#sort").value,country=$("#filter-country").value,cond=$("#filter-condition").value;
+  var maxB=parseFloat($("#filter-budget").value);
+  var list=ex.results.filter(function(r){
+    if(country&&r.country!==country)return false;
+    if(cond&&r.cond!==cond)return false;
+    if(!isNaN(maxB)&&total(r)>maxB)return false;
+    return true;
+  });
+  list=list.slice().sort(function(a,b){
+    if(sort==="total")return total(a)-total(b);
+    if(sort==="delivery")return a.days-b.days;
+    if(sort==="price")return a.price-b.price;
+    return b.score-a.score;
+  });
+  $("#results-sub").textContent="«"+($("#q").value.trim()||ex.query)+"» — risultati demo da "+countCountries(ex)+" Paesi, tradotti e ordinati dall'AI simulata.";
+  $("#result-count").textContent=list.length+" annunci demo mostrati su "+ex.results.length+
+    (state.includeCosts?" · totale con spedizione e dazi stimati":" · solo prezzo dell'oggetto, senza spedizione e dazi");
+  if(!list.length){
+    $("#cards").innerHTML="<div class='empty-state'><strong>Nessun annuncio demo con questi filtri.</strong><br>Allarga il budget o attiva la caccia: la ricerca resta viva nel tempo.</div>";
+    return;
+  }
+  var bestId=list.slice().sort(function(a,b){return b.score-a.score})[0].id;
+  $("#cards").innerHTML=list.map(function(r,i){
+    var riskIcon=r.risk==="ok"?"i-check":"i-alert";
+    return "<article class='card"+(r.id===bestId?" best":"")+"'>"+
+    "<div class='card-visual' style='background:"+GRADIENTS[i%GRADIENTS.length]+"'>"+ART[ex.art]+
+      "<span class='score-ring'>"+r.score+"/100<small>Compatibilità AI</small></span>"+
+      "<span class='vlabel'>"+esc(r.country)+" · "+esc(r.city)+" · demo</span></div>"+
+    "<div class='card-body'>"+
+      "<h3>"+esc(r.titleIt)+"</h3>"+
+      "<p class='orig'>Titolo originale: «"+esc(r.titleOrig)+"»</p>"+
+      "<div class='meta-row'><span class='meta portal'>"+esc(r.portal)+" (demo)</span>"+
+      "<span class='meta'>"+esc(r.cond)+"</span><span class='meta'>Consegna "+esc(r.delivery)+"</span>"+
+      "<span class='meta'>Venditore "+esc(r.rating)+"</span></div>"+
+      "<div class='cost-box'>"+
+        "<div class='cost-line'><span>Oggetto ("+esc(r.priceOrig)+")</span><b>"+chf(r.price)+"</b></div>"+
+        "<div class='cost-line'><span>Spedizione stimata</span><b>"+chf(r.ship)+"</b></div>"+
+        "<div class='cost-line'><span>Dazi / commissioni stimate</span><b>"+(r.duties?chf(r.duties):"CHF 0,00")+"</b></div>"+
+        "<div class='cost-line total'><span>"+(state.includeCosts?"Totale fino a casa":"Solo oggetto")+"</span><b>"+chf(total(r))+"</b></div>"+
+      "</div>"+
+      "<p class='why'><b>Perché l'AI lo propone:</b> "+esc(r.why)+"</p>"+
+      "<div class='risk "+r.risk+"'><svg class='ic sm'><use href='#"+riskIcon+"'/></svg><span>"+esc(r.riskText)+"</span></div>"+
+      (r.dup?"<p class='dup-note'><svg class='ic sm'><use href='#i-copy'/></svg>"+esc(r.dup)+"</p>":"")+
+      "<div class='card-foot'><button class='btn teal small' data-detail='"+r.id+"'>Dettagli e messaggio</button>"+
+      "<button class='btn outline small' data-portal='"+esc(r.portal)+"'>Vai al portale originale (demo)</button></div>"+
+    "</div></article>";
+  }).join("");
+  $$("[data-detail]").forEach(function(b){b.addEventListener("click",function(){openDetail(b.getAttribute("data-detail"))})});
+  $$("[data-portal]").forEach(function(b){b.addEventListener("click",function(){
+    toast("Demo: nessun annuncio reale su "+b.getAttribute("data-portal")+". Nella versione reale qui si aprirebbe l'annuncio originale.");
+  })});
+}
+["sort","filter-country","filter-condition","filter-budget"].forEach(function(id){
+  $("#"+id).addEventListener("input",renderResults);
+  $("#"+id).addEventListener("change",renderResults);
+});
+$("#include-costs").addEventListener("click",function(){state.includeCosts=flipSwitch(this);renderResults()});
+
+/* ---------------- detail modal ---------------- */
+var lastFocus=null;
+function questionsFor(r){
+  var ex=EXAMPLES[state.example];
+  if(state.example==="book")return["Puoi mandarmi una foto del frontespizio con editore e anno?","La rilegatura è integra, senza pagine mancanti o sottolineature?","Spedisci in Svizzera con tracciamento? Quanto costa in totale?"];
+  if(state.example==="tool")return["La batteria tiene ancora la carica? Per quanto tempo di lavoro?","Il mandrino gira dritto, senza giochi o rumori strani?","È incluso il caricatore con spina europea? Spedisci in Svizzera con tracciamento?"];
+  return["Puoi fotografare la marcatura SHBC 19.19 sul corpo del carburatore?","È completo di vaschetta, galleggiante e getti originali?","Spedisci in Svizzera con tracciamento? Quanto costa in totale?"];
+}
+function messageFor(r){
+  var ex=EXAMPLES[state.example];
+  var it="Buongiorno, sono interessato al suo annuncio «"+r.titleOrig+"». "+questionsFor(r).join(" ")+" Grazie mille!";
+  var loc={Germania:"Guten Tag, ich interessiere mich für Ihr Angebot. Könnten Sie mir bitte weitere Fotos schicken und bestätigen, ob ein Versand in die Schweiz mit Sendungsverfolgung möglich ist? Vielen Dank!",
+    Francia:"Bonjour, votre annonce m'intéresse. Pourriez-vous m'envoyer des photos supplémentaires et confirmer si l'envoi vers la Suisse avec suivi est possible ? Merci beaucoup !",
+    Spagna:"Hola, me interesa su anuncio. ¿Podría enviarme más fotos y confirmar si envía a Suiza con seguimiento? ¡Muchas gracias!",
+    "Regno Unito":"Hello, I am interested in your listing. Could you please send additional photos and confirm tracked shipping to Switzerland? Thank you!",
+    "Stati Uniti":"Hello, I am interested in your listing. Could you please send additional photos and confirm tracked shipping to Switzerland? Thank you!",
+    Giappone:"こんにちは。出品に興味があります。追加の写真と、スイスへの追跡付き配送が可能か教えてください。よろしくお願いします。"};
+  return {it:it,loc:loc[r.country]||it,lang:r.country};
+}
+function openDetail(id){
+  var ex=EXAMPLES[state.example];
+  var r=ex.results.filter(function(x){return x.id===id})[0];if(!r)return;
+  lastFocus=document.activeElement;
+  var msg=messageFor(r);
+  $("#modal-box").innerHTML=
+    "<button class='close-x' id='modal-close' aria-label='Chiudi dettagli'><svg class='ic'><use href='#i-x'/></svg></button>"+
+    "<span class='badge soft'>Annuncio demo · "+esc(r.portal)+" · "+esc(r.country)+"</span>"+
+    "<h3 id='modal-title'>"+esc(r.titleIt)+"</h3>"+
+    "<p style='color:var(--muted);margin:0'>Titolo originale: «"+esc(r.titleOrig)+"» · "+esc(r.city)+" · venditore "+esc(r.seller)+" ("+esc(r.rating)+")</p>"+
+    "<h4>Perché l'AI lo ha abbinato ("+r.score+"/100)</h4><p style='margin:0'>"+esc(r.why)+" "+esc(r.riskText)+"</p>"+
+    "<h4>Costo totale stimato (demo)</h4><div class='cost-box'>"+
+      "<div class='cost-line'><span>Oggetto ("+esc(r.priceOrig)+")</span><b>"+chf(r.price)+"</b></div>"+
+      "<div class='cost-line'><span>Spedizione stimata · consegna "+esc(r.delivery)+"</span><b>"+chf(r.ship)+"</b></div>"+
+      "<div class='cost-line'><span>Dazi / commissioni stimate</span><b>"+chf(r.duties)+"</b></div>"+
+      "<div class='cost-line total'><span>Totale fino a casa</span><b>"+chf(r.price+r.ship+r.duties)+"</b></div></div>"+
+    "<h4>Domande da fare al venditore</h4><ul>"+questionsFor(r).map(function(q){return "<li>"+esc(q)+"</li>"}).join("")+"</ul>"+
+    "<h4>Messaggio pronto, tradotto per il venditore ("+esc(msg.lang)+")</h4>"+
+    "<textarea id='msg-draft' aria-label='Bozza di messaggio al venditore'>"+esc(msg.loc)+"</textarea>"+
+    "<p style='color:var(--muted);font-size:.88rem'>Versione italiana: "+esc(msg.it)+"</p>"+
+    "<div style='display:flex;gap:10px;flex-wrap:wrap;margin-top:14px'>"+
+      "<button class='btn teal small' id='copy-msg'><svg class='ic sm'><use href='#i-copy'/></svg> Copia il messaggio</button>"+
+      "<button class='btn outline small' id='modal-portal'>Vai al portale originale (demo)</button>"+
+    "</div>";
+  $("#modal-back").classList.add("open");
+  $("#modal-close").focus();
+  $("#modal-close").addEventListener("click",closeModal);
+  $("#modal-portal").addEventListener("click",function(){
+    toast("Demo: questo annuncio non esiste davvero. Nella versione reale si aprirebbe "+r.portal+" per contattare il venditore lì.");
+  });
+  $("#copy-msg").addEventListener("click",function(){
+    var ta=$("#msg-draft");ta.select();
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(ta.value).then(function(){toast("Messaggio copiato.")},function(){toast("Seleziona e copia il testo manualmente.")});
+    }else{try{document.execCommand("copy");toast("Messaggio copiato.")}catch(e){toast("Seleziona e copia il testo manualmente.")}}
+  });
+}
+function closeModal(){
+  $("#modal-back").classList.remove("open");
+  if(lastFocus&&lastFocus.focus)lastFocus.focus();
+}
+$("#modal-back").addEventListener("click",function(e){if(e.target===this)closeModal()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeModal()});
+
+/* ---------------- hunt ---------------- */
+function renderHunt(){
+  var ex=EXAMPLES[state.example];
+  var q=$("#q").value.trim()||ex.query;
+  $("#saved-q").textContent="«"+q+"»";
+  $("#saved-meta").innerHTML=
+    "<span class='meta'>Budget "+chf(parseFloat($("#budget").value)||ex.budget)+"</span>"+
+    "<span class='meta'>"+esc($("#condition").value)+"</span>"+
+    "<span class='meta'>Destinazione "+esc($("#destination").value||"Lugano, Svizzera")+"</span>"+
+    "<span class='meta'>"+(switchOn("worldwide")?"Tutto il mondo":"Svizzera e dintorni")+"</span>"+
+    "<span class='meta'>Motore: "+esc(ENGINES[state.engine].name)+"</span>";
+  $("#offers").innerHTML="<h4 style='margin:20px 0 4px'>Proposte dirette ricevute (demo)</h4>"+
+    ex.offers.map(function(o,i){
+      return "<div class='offer'><span class='avatar'>"+esc(o.who.charAt(0))+"</span><div style='flex:1'>"+
+      "<span class='who'>"+esc(o.who)+"</span> <span class='where'>· "+esc(o.where)+"</span>"+
+      "<p>"+esc(o.text)+"</p><p><strong>"+esc(o.price)+"</strong></p>"+
+      "<button class='btn outline small' data-reply='"+i+"'>Prepara una risposta</button></div></div>";
+    }).join("");
+  $$("[data-reply]").forEach(function(b){b.addEventListener("click",function(){
+    toast("Demo: risposta preparata in bozza. Nella versione reale la chat resterebbe dentro CERCALO con regole anti-truffa.");
+  })});
+  renderPublicPreview();
+}
+function renderPublicPreview(){
+  var ex=EXAMPLES[state.example];var q=$("#q").value.trim()||ex.query;
+  var box=$("#public-preview");
+  $("#public-state").textContent=state.publicOn?"Richiesta pubblicata (demo)":"Richiesta non pubblicata";
+  box.hidden=!state.publicOn;
+  if(state.publicOn){
+    box.innerHTML="<span class='badge soft'>Anteprima pubblica · demo</span>"+
+      "<p style='margin:10px 0 4px'><strong>CERCO:</strong> "+esc(q)+"</p>"+
+      "<p style='margin:0;color:var(--muted);font-size:.9rem'>Zona: "+esc($("#destination").value||"Lugano, Svizzera")+
+      " · Budget totale "+chf(parseFloat($("#budget").value)||ex.budget)+" · Contatto solo tramite chat protetta.</p>";
+  }
+}
+$("#public-toggle").addEventListener("click",function(){
+  state.publicOn=flipSwitch(this);renderPublicPreview();
+  toast(state.publicOn?"Richiesta «Cerco…» pubblicata in anteprima demo.":"Richiesta pubblica ritirata (demo).");
+});
+$("#pause-btn").addEventListener("click",function(){
+  state.huntPaused=!state.huntPaused;
+  this.textContent=state.huntPaused?"Riprendi la caccia":"Metti in pausa la caccia";
+  toast(state.huntPaused?"Caccia in pausa (demo): nessun nuovo controllo simulato.":"Caccia ripresa (demo): controlli "+$("#alert-freq").value.toLowerCase()+".");
+});
+$("#simulate-alert").addEventListener("click",function(){
+  if(state.huntPaused){toast("La caccia è in pausa: riprendila per ricevere avvisi (demo).");return}
+  var ex=EXAMPLES[state.example];var a=ex.alert;state.alertSimulated=true;
+  var n=$("#notif");
+  n.innerHTML="<strong>Nuovo annuncio compatibile (demo)</strong><br>"+esc(a.text)+
+    "<br>Portale: "+esc(a.portal)+" · "+esc(a.country)+" · totale stimato <strong>"+chf(a.total)+"</strong> · compatibilità AI "+a.score+"/100"+
+    "<br><span style='font-size:.88rem'>Sotto la tua soglia di "+chf(parseFloat($("#alert-price").value)||ex.budget)+". Nella versione reale questo avviso arriverebbe davvero.</span>";
+  n.classList.add("show");
+  toast("Avviso simulato ricevuto: nuovo annuncio demo sotto soglia.");
+});
+
+/* ---------------- downloads ---------------- */
+function bestResult(){
+  return EXAMPLES[state.example].results.slice().sort(function(a,b){return b.score-a.score})[0];
+}
+function docText(kind){
+  var ex=EXAMPLES[state.example];var q=$("#q").value.trim()||ex.query;
+  var dest=$("#destination").value||"Lugano, Svizzera";var best=bestResult();
+  var head="CERCALO — documento generato dal mockup con DATI DEMO inventati\n"+
+    "Richiesta: "+q+"\nDestinazione: "+dest+"\nMotore AI: "+ENGINES[state.engine].name+" (BYOK)\n"+
+    "Nota: annunci, prezzi e stime sono dimostrativi, non reali.\n\n";
+  if(kind==="confronto"){
+    var rows=ex.results.slice().sort(function(a,b){return b.score-a.score}).map(function(r,i){
+      return (i+1)+". ["+r.score+"/100] "+r.titleIt+"\n   "+r.portal+" · "+r.country+" ("+r.city+") · "+r.cond+
+        " · consegna "+r.delivery+"\n   Oggetto "+chf(r.price)+" + spedizione "+chf(r.ship)+" + dazi stimati "+chf(r.duties)+
+        " = TOTALE "+chf(r.price+r.ship+r.duties)+"\n   Perché: "+r.why+"\n   Attenzione: "+r.riskText;
+    }).join("\n\n");
+    return head+"CONFRONTO DEI RISULTATI DEMO\n\n"+rows+"\n";
+  }
+  if(kind==="messaggio"){
+    var msg=messageFor(best);
+    return head+"DOMANDE E MESSAGGIO AL VENDITORE (miglior risultato demo)\n\n"+
+      "Annuncio: "+best.titleIt+" — "+best.portal+", "+best.country+", totale stimato "+chf(best.price+best.ship+best.duties)+"\n\n"+
+      "Domande da fare:\n"+questionsFor(best).map(function(x,i){return (i+1)+". "+x}).join("\n")+
+      "\n\nMessaggio pronto nella lingua del venditore:\n"+msg.loc+
+      "\n\nVersione italiana:\n"+msg.it+"\n";
+  }
+  return head+"PIANO DI ACQUISTO SICURO\n\n"+
+    "Miglior risultato demo: "+best.titleIt+" ("+best.portal+", "+best.country+")\n"+
+    "Costo totale stimato: "+chf(best.price+best.ship+best.duties)+" (oggetto "+chf(best.price)+
+    " + spedizione "+chf(best.ship)+" + dazi stimati "+chf(best.duties)+")\n\n"+
+    "Passi in ordine:\n"+
+    "1. Chiedi foto aggiuntive e le risposte alle domande preparate da CERCALO.\n"+
+    "2. Verifica identità e storico del venditore sul portale originale.\n"+
+    "3. Conferma per iscritto condizioni, completezza e costo di spedizione tracciata.\n"+
+    "4. Paga solo con i sistemi protetti del portale originale, mai fuori piattaforma.\n"+
+    "5. Tieni conto di eventuali dazi e IVA all'importazione verso "+dest+": la stima demo va verificata.\n"+
+    "6. Alla consegna, filma l'apertura del pacco e controlla subito l'oggetto.\n\n"+
+    "Segnali di truffa: prezzo troppo bello, urgenza artificiale, richiesta di pagare fuori dal portale, foto rubate da altri annunci.\n";
+}
+$$("[data-doc]").forEach(function(b){
+  b.addEventListener("click",function(){
+    var kind=b.getAttribute("data-doc");
+    var blob=new Blob([docText(kind)],{type:"text/plain;charset=utf-8"});
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);
+    a.download="cercalo-"+kind+"-demo.txt";
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+    toast("Documento demo scaricato: cercalo-"+kind+"-demo.txt");
+  });
+});
+$("#restart").addEventListener("click",function(){
+  state.huntPaused=false;$("#pause-btn").textContent="Metti in pausa la caccia";
+  $("#notif").classList.remove("show");
+  go("search");toast("Nuova ricerca demo: descrivi il prossimo oggetto.");
+});
+
+/* ---------------- init ---------------- */
+renderEngine();
+buildAISteps();
+setExample("book");
+logLine("<span class='t'>[demo]</span> Motore simulato pronto. Avvia la ricerca dal passo 2 per vedere l'AI al lavoro.");
+})();
+</script>
+</body>
+</html>

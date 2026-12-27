@@ -26,11 +26,11 @@ CERCALO starts from the seeker, not from the seller:
 
 ![CERCALO request step with a rare book example](docs/assets/02-search-request.png)
 
-*Step 2: describe the object in plain language, or add a photo in the real version.*
+*Step 2: describe the object in plain language; the mockup also simulates attaching a photo.*
 
 ![The AI visibly working: translations, portals, deduplication and landed cost](docs/assets/03-ai-at-work-results.png)
 
-*Step 3–4: the AI work is visible in the middle, then results are compared by total cost.*
+*Step 3: the simulated AI work is visible in the middle and completes with eight demo results ready to compare by total cost.*
 
 ![CERCALO on mobile with active hunt and alerts](docs/assets/04-mobile-hunt.png)
 
